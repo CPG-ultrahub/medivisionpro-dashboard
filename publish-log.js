@@ -10,6 +10,7 @@ const PUBLISH_LOG = [
   { date: "2026-11-30", time: "10:18", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2127303163153908015", status: "published", text: "MediVision workflow: draft, consistency flag, clinician review & approval — drafting support only, final interpretation stays with the radiologist" },
   { date: "2026-11-30", time: "10:20", platform: "Telegram", slot: "morning", url: "https://t.me/turdrugmart/11", status: "published", text: "Same morning workflow post with platform link" },
   { date: "2026-11-30", time: "14:49", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2127368821791228029", status: "published", text: "Why transparent donations? They fund MediVision's engineering, evaluation, security review, and documentation. Supporter badges are donation receipts only - not equity, yield, or financial promises. Monthly reports will show how funds are used." },
+  { date: "2026-11-30", time: "18:43", platform: "Telegram", slot: "noon", url: "https://t.me/turdrugmart/12", status: "published", text: "حدودنا صريحة: لسنا بديلاً عن الأخصائي الشعاعي — أداة تساعده ولا تقرر عنه." },
 ];
 
 const UPCOMING = [
