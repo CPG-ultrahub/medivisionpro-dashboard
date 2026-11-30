@@ -35,3 +35,5 @@ jobs:
         # Schedule runs carry no inputs -> 'on-demand' lets publisher resolve
         # the slot from the current Istanbul hour (morning/noon/evening).
         run: node publisher.mjs "${{ github.event.inputs.slot || 'on-demand' }}"
+
+# schedule re-registration nudge 2026-11-30
