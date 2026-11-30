@@ -1,0 +1,37 @@
+name: Cloud Publisher — Telegram + Dashboard
+
+on:
+  schedule:
+    # 10:26 Istanbul  (07:26 UTC)
+    - cron: '26 7 * * *'
+    # 14:44 Istanbul  (11:44 UTC)
+    - cron: '44 11 * * *'
+    # 20:28 Istanbul  (17:28 UTC)
+    - cron: '28 17 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Which posting slot to publish (morning / noon / evening / on-demand)'
+        required: false
+        default: 'on-demand'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Publish to Telegram + update dashboard log
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # Schedule runs carry no inputs -> 'on-demand' lets publisher resolve
+        # the slot from the current Istanbul hour (morning/noon/evening).
+        run: node publisher.mjs "${{ github.event.inputs.slot || 'on-demand' }}"

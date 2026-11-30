@@ -1,0 +1,72 @@
+// MediVision cloud publisher — Owner 2026-11-30.
+// Runs ON GITHUB (Actions), not on the owner's PC: reads content-bank.json,
+// posts to the Telegram channel via Bot API, updates publish-log.js, then
+// commits + pushes so Railway redeploys the dashboard with the fresh log.
+// Usage: node publisher.mjs <morning|noon|evening|on-demand>
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { execSync } from 'node:child_process'
+
+const SLOT = process.argv[2] || 'on-demand'
+const TOKEN = process.env.TELEGRAM_BOT_TOKEN
+const CHAT = '@turdrugmart'
+const PLATFORM_URL = 'https://app.medivisionpro.com/'
+const LOG_PATH = 'publish-log.js'
+const BANK_PATH = 'content-bank.json'
+
+if (!TOKEN) { console.error('TELEGRAM_BOT_TOKEN missing'); process.exit(1) }
+
+// ── Istanbul wall-clock (UTC+3, no DST since 2016) ─────────────────────
+const now = new Date(Date.now() + 3 * 3600 * 1000)
+const y = now.getUTCFullYear(), m = now.getUTCMonth(), d = now.getUTCDate()
+const dateKey = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+const timeKey = `${String(now.getUTCHours()).padStart(2, '0')}:${String(now.getUTCMinutes()).padStart(2, '0')}`
+const istanbulNow = new Date(y, m, d)
+
+// ── Slot resolution ────────────────────────────────────────────────────
+let slot = SLOT
+if (SLOT === 'on-demand') {
+  const h = now.getUTCHours()
+  slot = h < 13 ? 'morning' : h < 18 ? 'noon' : 'evening'
+}
+
+// ── Content pick: 28-day cycle anchored on 2026-11-29 (Saturday) ───────
+const anchor = new Date('2026-11-29T00:00:00Z')
+const dayIndex = Math.max(0, Math.floor((istanbulNow - anchor) / 86400000)) % 28
+const bank = JSON.parse(readFileSync(BANK_PATH, 'utf8'))
+const entry = bank.days[dayIndex]
+if (!entry || !entry[slot]) { console.error(`no content for day ${dayIndex} slot ${slot}`); process.exit(1) }
+
+const text = `${entry[slot]}\n\n${PLATFORM_URL}`
+console.log(`day=${dayIndex} (${entry.day}) slot=${slot}`)
+
+// ── Telegram post ──────────────────────────────────────────────────────
+const send = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ chat_id: CHAT, text, disable_web_page_preview: false }),
+})
+const result = await send.json()
+if (!result.ok) { console.error('Telegram send failed:', JSON.stringify(result)); process.exit(1) }
+const msgId = result.result?.message_id
+console.log(`telegram message_id=${msgId}`)
+
+// ── publish-log.js update ──────────────────────────────────────────────
+let log = readFileSync(LOG_PATH, 'utf8')
+const anchorTxt = '];\n\nconst UPCOMING'
+const line = `  { date: "${dateKey}", time: "${timeKey}", platform: "Telegram", slot: "${slot}${SLOT === 'on-demand' ? '-on-demand' : ''}", url: "https://t.me/turdrugmart/${msgId}", status: "published", text: ${JSON.stringify(entry[slot].slice(0, 140))} },\n`
+if (!log.includes(anchorTxt)) { console.error('log anchor missing'); process.exit(1) }
+log = log.replace(anchorTxt, line + anchorTxt, 1)
+writeFileSync(LOG_PATH, log)
+console.log('publish-log.js updated')
+
+// ── commit + push (GitHub Actions token via remote override) ───────────
+const push = process.env.PUSH !== 'false'
+if (push && process.env.GITHUB_ACTIONS === 'true') {
+  const repo = process.env.GITHUB_REPOSITORY
+  execSync(`git config user.name "mv-publisher[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"`)
+  execSync(`git remote set-url origin https://x-access-token:${process.env.GITHUB_TOKEN}@github.com/${repo}.git`)
+  execSync(`git add ${LOG_PATH}`)
+  try { execSync('git commit -m "publish: telegram post via cloud pipeline" -q') } catch { console.log('nothing to commit') }
+  execSync('git push origin HEAD:main -q')
+  console.log('pushed to main')
+}
