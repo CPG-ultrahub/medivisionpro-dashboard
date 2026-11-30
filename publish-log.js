@@ -1,0 +1,16 @@
+// سجل نشر MediVision — يُحدَّث تلقائيًا بعد كل منشور ناجح
+// بنية السجل: {date, time, platform, slot, text, url, status}
+const PUBLISH_LOG = [
+  { date: "2026-11-29", time: "14:56", platform: "X", slot: "thread-1", url: "https://x.com/MedivisionPro/status/2127008756282302669", status: "published", text: "Introducing MediVision: an AI radiology report assistant built for clinician oversight..." },
+  { date: "2026-11-29", time: "14:56", platform: "X", slot: "thread-2", url: "https://x.com/MedivisionPro/status/2127010337027244518", status: "published", text: "MediVision does not replace radiologists..." },
+  { date: "2026-11-29", time: "15:40", platform: "X", slot: "thread-3", url: "https://x.com/MedivisionPro/status/2127015441700700204", status: "published", text: "Supporters receive an on-chain donation receipt badge..." },
+  { date: "2026-11-29", time: "16:20", platform: "X", slot: "thread-4", url: "https://x.com/MedivisionPro/status/2127025560769777854", status: "published", text: "Treasury (multisig): 0xd0a6...9c89 — monthly use-of-funds reports..." },
+  { date: "2026-11-29", time: "16:26", platform: "X", slot: "thread-5", url: "https://x.com/MedivisionPro/status/2127026584284483685", status: "published", text: "If you are a radiologist, clinical informaticist, security researcher..." },
+  { date: "2026-11-29", time: "21:52", platform: "Telegram", slot: "pinned-welcome", url: "https://t.me/turdrugmart/9", status: "published", text: "Welcome to MediVision + donation boundaries + 5 rules — pinned via bot @DODLOLO_BOT" }
+];
+
+const UPCOMING = [
+  { slot: "morning", label: "الصباح — قيمة/تثقيف", time: "10:15" },
+  { slot: "noon", label: "الظهر — شفافية/ثقة", time: "14:40" },
+  { slot: "evening", label: "المساء — تفاعل/مجتمع", time: "20:25" }
+];
