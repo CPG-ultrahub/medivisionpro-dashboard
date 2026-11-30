@@ -11,6 +11,8 @@ const PUBLISH_LOG = [
   { date: "2026-11-30", time: "10:20", platform: "Telegram", slot: "morning", url: "https://t.me/turdrugmart/11", status: "published", text: "Same morning workflow post with platform link" },
   { date: "2026-11-30", time: "14:49", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2127368821791228029", status: "published", text: "Why transparent donations? They fund MediVision's engineering, evaluation, security review, and documentation. Supporter badges are donation receipts only - not equity, yield, or financial promises. Monthly reports will show how funds are used." },
   { date: "2026-11-30", time: "18:43", platform: "Telegram", slot: "noon", url: "https://t.me/turdrugmart/12", status: "published", text: "Our boundaries are explicit: we are not a replacement for the radiologist — a tool that assists, never decides." },
+  { date: "2026-11-30", time: "20:41", platform: "Telegram", slot: "evening", url: "https://t.me/turdrugmart/13", status: "published", text: "Call for feedback: radiologists, health IT engineers, medical-record specialists — we want rigorous constructive criticism, not praise." },
+  { date: "2026-11-30", time: "20:41", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2127457977909039151", status: "published", text: "Call for feedback: radiologists, health IT engineers, medical-record specialists — we want rigorous constructive criticism, not praise." },
 ];
 
 const UPCOMING = [
