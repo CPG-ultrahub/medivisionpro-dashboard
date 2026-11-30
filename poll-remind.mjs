@@ -57,6 +57,10 @@ if (process.env.GITHUB_ACTIONS === 'true') {
   execSync(`git config user.name "mv-publisher[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"`)
   execSync(`git remote set-url origin https://x-access-token:${process.env.GITHUB_TOKEN}@github.com/${repo}.git`)
   execSync(`git add ${OFFSET_FILE} publish-log.js`)
-  try { execSync(`git commit -m "poll: offset ${maxId + 1}${requested ? ' + on-demand publish' : ''}" -q`) } catch { /* nothing new */ }
-  execSync('git push origin HEAD:main -q')
+  let committed = false
+  try { execSync(`git commit -m "poll: offset ${maxId + 1}${requested ? ' + on-demand publish' : ''}" -q`); committed = true } catch { /* nothing new */ }
+  if (committed) {
+    try { execSync('git pull --rebase -q origin main && git push origin HEAD:main -q') }
+    catch { console.log('push deferred (remote moved); next cycle will retry') }
+  }
 }

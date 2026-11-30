@@ -67,6 +67,7 @@ if (push && process.env.GITHUB_ACTIONS === 'true') {
   execSync(`git remote set-url origin https://x-access-token:${process.env.GITHUB_TOKEN}@github.com/${repo}.git`)
   execSync(`git add ${LOG_PATH}`)
   try { execSync('git commit -m "publish: telegram post via cloud pipeline" -q') } catch { console.log('nothing to commit') }
-  execSync('git push origin HEAD:main -q')
+  try { execSync('git pull --rebase -q origin main && git push origin HEAD:main -q') }
+  catch (e) { console.error('push failed:', e.message); process.exit(1) }
   console.log('pushed to main')
 }
