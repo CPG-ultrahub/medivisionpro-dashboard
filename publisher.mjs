@@ -5,6 +5,37 @@
 // Usage: node publisher.mjs <morning|noon|evening|on-demand>
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { execSync } from 'node:child_process'
+import { createHmac, randomBytes } from 'node:crypto'
+
+// ── X (Twitter) OAuth 1.0a post — no external deps ────────────────────
+const enc = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())
+
+async function postToX(tweet) {
+  const [API_KEY, API_SECRET, TOKEN, TOKEN_SECRET] = [process.env.X_API_KEY, process.env.X_API_SECRET, process.env.X_ACCESS_TOKEN, process.env.X_ACCESS_SECRET]
+  if (!API_KEY || !API_SECRET || !TOKEN || !TOKEN_SECRET) return { ok: false, status: 0, body: { error: 'X secrets missing' } }
+  const url = 'https://api.x.com/2/tweets'
+  const params = {
+    oauth_consumer_key: API_KEY,
+    oauth_nonce: randomBytes(16).toString('hex'),
+    oauth_signature_method: 'HMAC-SHA1',
+    oauth_timestamp: Math.floor(Date.now() / 1000).toString(),
+    oauth_token: TOKEN,
+    oauth_version: '1.0',
+  }
+  const paramString = Object.keys(params).sort().map((k) => `${enc(k)}=${enc(params[k])}`).join('&')
+  const sigBase = `POST&${enc(url)}&${enc(paramString)}`
+  params.oauth_signature = createHmac('sha1', `${enc(API_SECRET)}&${enc(TOKEN_SECRET)}`).update(sigBase).digest('base64')
+  const authHeader = 'OAuth ' + Object.entries(params).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `${enc(k)}="${enc(v)}"`).join(', ')
+  const r = await fetch(url, { method: 'POST', headers: { Authorization: authHeader, 'Content-Type': 'application/json' }, body: JSON.stringify({ text: tweet }) })
+  const body = await r.json().catch(() => ({}))
+  return { ok: r.status === 201, status: r.status, id: body?.data?.id, body }
+}
+
+function fitTweet(text) {
+  const LIMIT = 280, URL_W = 23
+  if (text.length + URL_W <= LIMIT) return text
+  return text.slice(0, LIMIT - URL_W - 1).trimEnd() + '…'
+}
 
 const SLOT = process.argv[2] || 'on-demand'
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN
@@ -37,6 +68,7 @@ const entry = bank.days[dayIndex]
 if (!entry || !entry[slot]) { console.error(`no content for day ${dayIndex} slot ${slot}`); process.exit(1) }
 
 const text = `${entry[slot]}\n\n${PLATFORM_URL}`
+const tweet = `${fitTweet(entry[slot])}\n\n${PLATFORM_URL}`
 console.log(`day=${dayIndex} (${entry.day}) slot=${slot}`)
 
 // ── Telegram post ──────────────────────────────────────────────────────
@@ -50,12 +82,21 @@ if (!result.ok) { console.error('Telegram send failed:', JSON.stringify(result))
 const msgId = result.result?.message_id
 console.log(`telegram message_id=${msgId}`)
 
+// ── X post (non-fatal: Telegram is already published at this point) ──
+const x = await postToX(tweet)
+if (x.ok) console.log(`x post id=${x.id}`)
+else console.error(`x post FAILED status=${x.status} body=${JSON.stringify(x.body).slice(0, 300)}`)
+
 // ── publish-log.js update ──────────────────────────────────────────────
 let log = readFileSync(LOG_PATH, 'utf8')
 const anchorTxt = '];\n\nconst UPCOMING'
-const line = `  { date: "${dateKey}", time: "${timeKey}", platform: "Telegram", slot: "${slot}${SLOT === 'on-demand' ? '-on-demand' : ''}", url: "https://t.me/turdrugmart/${msgId}", status: "published", text: ${JSON.stringify(entry[slot].slice(0, 140))} },\n`
+const slotSuffix = SLOT === 'on-demand' ? '-on-demand' : ''
+const line = `  { date: "${dateKey}", time: "${timeKey}", platform: "Telegram", slot: "${slot}${slotSuffix}", url: "https://t.me/turdrugmart/${msgId}", status: "published", text: ${JSON.stringify(entry[slot].slice(0, 140))} },\n`
+const xLine = x.ok
+  ? `  { date: "${dateKey}", time: "${timeKey}", platform: "X", slot: "${slot}${slotSuffix}", url: "https://x.com/MedivisionPro/status/${x.id}", status: "published", text: ${JSON.stringify(entry[slot].slice(0, 140))} },\n`
+  : `  { date: "${dateKey}", time: "${timeKey}", platform: "X", slot: "${slot}${slotSuffix}", url: "", status: "failed", text: ${JSON.stringify(('X post failed: HTTP ' + x.status + ' ' + JSON.stringify(x.body)).slice(0, 140))} },\n`
 if (!log.includes(anchorTxt)) { console.error('log anchor missing'); process.exit(1) }
-log = log.replace(anchorTxt, line + anchorTxt, 1)
+log = log.replace(anchorTxt, line + xLine + anchorTxt, 1)
 writeFileSync(LOG_PATH, log)
 console.log('publish-log.js updated')
 

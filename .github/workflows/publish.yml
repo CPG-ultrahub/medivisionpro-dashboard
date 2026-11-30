@@ -1,4 +1,4 @@
-name: Cloud Publisher — Telegram + Dashboard
+name: Cloud Publisher — Telegram + X + Dashboard
 
 on:
   schedule:
@@ -28,10 +28,14 @@ jobs:
         with:
           node-version: 20
 
-      - name: Publish to Telegram + update dashboard log
+      - name: Publish to Telegram + X + update dashboard log
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
         # Schedule runs carry no inputs -> 'on-demand' lets publisher resolve
         # the slot from the current Istanbul hour (morning/noon/evening).
         run: node publisher.mjs "${{ github.event.inputs.slot || 'on-demand' }}"
