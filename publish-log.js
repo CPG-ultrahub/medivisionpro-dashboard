@@ -6,9 +6,10 @@ const PUBLISH_LOG = [
   { date: "2026-11-29", time: "15:40", platform: "X", slot: "thread-3", url: "https://x.com/MedivisionPro/status/2127015441700700204", status: "published", text: "Supporters receive an on-chain donation receipt badge..." },
   { date: "2026-11-29", time: "16:20", platform: "X", slot: "thread-4", url: "https://x.com/MedivisionPro/status/2127025560769777854", status: "published", text: "Treasury (multisig): 0xd0a6...9c89 — monthly use-of-funds reports..." },
   { date: "2026-11-29", time: "16:26", platform: "X", slot: "thread-5", url: "https://x.com/MedivisionPro/status/2127026584284483685", status: "published", text: "If you are a radiologist, clinical informaticist, security researcher..." },
-  { date: "2026-11-29", time: "21:52", platform: "Telegram", slot: "pinned-welcome", url: "https://t.me/turdrugmart/9", status: "published", text: "Welcome to MediVision + donation boundaries + 5 rules — pinned via bot @DODLOLO_BOT" }
+  { date: "2026-11-29", time: "21:52", platform: "Telegram", slot: "pinned-welcome", url: "https://t.me/turdrugmart/9", status: "published", text: "Welcome to MediVision + donation boundaries + 5 rules — pinned via bot @DODLOLO_BOT" },
   { date: "2026-11-30", time: "10:18", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2127303163153908015", status: "published", text: "MediVision workflow: draft, consistency flag, clinician review & approval — drafting support only, final interpretation stays with the radiologist" },
   { date: "2026-11-30", time: "10:20", platform: "Telegram", slot: "morning", url: "https://t.me/turdrugmart/11", status: "published", text: "Same morning workflow post with platform link" },
+  { date: "2026-11-30", time: "14:49", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2127368821791228029", status: "published", text: "Why transparent donations? They fund MediVision's engineering, evaluation, security review, and documentation. Supporter badges are donation receipts only - not equity, yield, or financial promises. Monthly reports will show how funds are used." },
 ];
 
 const UPCOMING = [
