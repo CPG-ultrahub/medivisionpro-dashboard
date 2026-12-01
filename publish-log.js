@@ -13,6 +13,8 @@ const PUBLISH_LOG = [
   { date: "2026-11-30", time: "18:43", platform: "Telegram", slot: "noon", url: "https://t.me/turdrugmart/12", status: "published", text: "Our boundaries are explicit: we are not a replacement for the radiologist — a tool that assists, never decides." },
   { date: "2026-11-30", time: "20:41", platform: "Telegram", slot: "evening", url: "https://t.me/turdrugmart/13", status: "published", text: "Call for feedback: radiologists, health IT engineers, medical-record specialists — we want rigorous constructive criticism, not praise." },
   { date: "2026-11-30", time: "20:41", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2127457977909039151", status: "published", text: "Call for feedback: radiologists, health IT engineers, medical-record specialists — we want rigorous constructive criticism, not praise." },
+  { date: "2026-12-01", time: "03:22", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/14", status: "published", text: "The workflow: structured draft — consistency check — physician review — final approval. A human is always in the loop." },
+  { date: "2026-12-01", time: "03:22", platform: "X", slot: "morning-on-demand", url: "https://x.com/MedivisionPro/status/2127558971481588087", status: "published", text: "The workflow: structured draft — consistency check — physician review — final approval. A human is always in the loop." },
 ];
 
 const UPCOMING = [
