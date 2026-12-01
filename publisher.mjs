@@ -10,7 +10,7 @@ import { createHmac, randomBytes } from 'node:crypto'
 // ── X (Twitter) OAuth 1.0a post — no external deps ────────────────────
 const enc = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())
 
-async function postToX(tweet) {
+async function postToX(tweet, replyToId = null, mediaId = null) {
   const [API_KEY, API_SECRET, TOKEN, TOKEN_SECRET] = [process.env.X_API_KEY, process.env.X_API_SECRET, process.env.X_ACCESS_TOKEN, process.env.X_ACCESS_SECRET]
   if (!API_KEY || !API_SECRET || !TOKEN || !TOKEN_SECRET) return { ok: false, status: 0, body: { error: 'X secrets missing' } }
   const url = 'https://api.x.com/2/tweets'
@@ -26,9 +26,39 @@ async function postToX(tweet) {
   const sigBase = `POST&${enc(url)}&${enc(paramString)}`
   params.oauth_signature = createHmac('sha1', `${enc(API_SECRET)}&${enc(TOKEN_SECRET)}`).update(sigBase).digest('base64')
   const authHeader = 'OAuth ' + Object.entries(params).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `${enc(k)}="${enc(v)}"`).join(', ')
-  const r = await fetch(url, { method: 'POST', headers: { Authorization: authHeader, 'Content-Type': 'application/json' }, body: JSON.stringify({ text: tweet }) })
+  const payload = {}
+  if (tweet) payload.text = tweet
+  if (replyToId) payload.reply = { in_reply_to_tweet_id: replyToId }
+  if (mediaId) payload.media = { media_ids: [mediaId] }
+  if (!tweet && !mediaId) return { ok: false, status: 0, body: { error: 'empty tweet' } }
+  const r = await fetch(url, { method: 'POST', headers: { Authorization: authHeader, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
   const body = await r.json().catch(() => ({}))
   return { ok: r.status === 201, status: r.status, id: body?.data?.id, body }
+}
+
+// ── X media upload (v1.1, OAuth 1.0a, multipart) — for noon image posts ──
+async function uploadXMedia(filePath) {
+  const [API_KEY, API_SECRET, TOKEN, TOKEN_SECRET] = [process.env.X_API_KEY, process.env.X_API_SECRET, process.env.X_ACCESS_TOKEN, process.env.X_ACCESS_SECRET]
+  if (!API_KEY || !API_SECRET || !TOKEN || !TOKEN_SECRET) return null
+  const url = 'https://upload.twitter.com/1.1/media/upload.json'
+  const params = {
+    oauth_consumer_key: API_KEY,
+    oauth_nonce: randomBytes(16).toString('hex'),
+    oauth_signature_method: 'HMAC-SHA1',
+    oauth_timestamp: Math.floor(Date.now() / 1000).toString(),
+    oauth_token: TOKEN,
+    oauth_version: '1.0',
+  }
+  const paramString = Object.keys(params).sort().map((k) => `${enc(k)}=${enc(params[k])}`).join('&')
+  const sigBase = `POST&${enc(url)}&${enc(paramString)}`
+  params.oauth_signature = createHmac('sha1', `${enc(API_SECRET)}&${enc(TOKEN_SECRET)}`).update(sigBase).digest('base64')
+  const authHeader = 'OAuth ' + Object.entries(params).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `${enc(k)}="${enc(v)}"`).join(', ')
+  const form = new FormData()
+  form.append('media', new Blob([readFileSync(filePath)]), filePath.split('/').pop())
+  const r = await fetch(url, { method: 'POST', headers: { Authorization: authHeader }, body: form })
+  const body = await r.json().catch(() => ({}))
+  if (!r.ok || !body.media_id_string) { console.error('media upload failed:', r.status, JSON.stringify(body).slice(0, 200)); return null }
+  return body.media_id_string
 }
 
 function fitTweet(text) {
@@ -67,25 +97,48 @@ const bank = JSON.parse(readFileSync(BANK_PATH, 'utf8'))
 const entry = bank.days[dayIndex]
 if (!entry || !entry[slot]) { console.error(`no content for day ${dayIndex} slot ${slot}`); process.exit(1) }
 
+// v2 strategy (2026-12-01): main post carries NO link (algorithm suppression);
+// the platform link goes in a self-reply. Noon slot posts an image.
+const isImageSlot = slot === 'noon' && entry.image !== undefined && bank.posters?.[entry.image]
+const posterPath = (isImageSlot && existsSync(bank.posters[entry.image])) ? bank.posters[entry.image] : null
 const text = `${entry[slot]}\n\n${PLATFORM_URL}`
-const tweet = `${fitTweet(entry[slot])}\n\n${PLATFORM_URL}`
-console.log(`day=${dayIndex} (${entry.day}) slot=${slot}`)
+const tweet = fitTweet(entry[slot])
+console.log(`day=${dayIndex} (${entry.day}) slot=${slot} image=${!!posterPath}`)
 
-// ── Telegram post ──────────────────────────────────────────────────────
-const send = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ chat_id: CHAT, text, disable_web_page_preview: false }),
-})
-const result = await send.json()
-if (!result.ok) { console.error('Telegram send failed:', JSON.stringify(result)); process.exit(1) }
-const msgId = result.result?.message_id
+// ── Telegram post (photo for noon, text otherwise) ─────────────────────
+let msgId
+if (posterPath) {
+  const form = new FormData()
+  form.append('chat_id', CHAT)
+  form.append('photo', new Blob([readFileSync(posterPath)]), posterPath.split('/').pop())
+  form.append('caption', text)
+  const send = await fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: 'POST', body: form })
+  const result = await send.json()
+  if (!result.ok) { console.error('Telegram sendPhoto failed:', JSON.stringify(result)); process.exit(1) }
+  msgId = result.result?.message_id
+} else {
+  const send = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: CHAT, text, disable_web_page_preview: false }),
+  })
+  const result = await send.json()
+  if (!result.ok) { console.error('Telegram send failed:', JSON.stringify(result)); process.exit(1) }
+  msgId = result.result?.message_id
+}
 console.log(`telegram message_id=${msgId}`)
 
-// ── X post (non-fatal: Telegram is already published at this point) ──
-const x = await postToX(tweet)
-if (x.ok) console.log(`x post id=${x.id}`)
-else console.error(`x post FAILED status=${x.status} body=${JSON.stringify(x.body).slice(0, 300)}`)
+// ── X post: main (image at noon) → self-reply with link (non-fatal) ────
+let mediaId = null
+if (posterPath) { mediaId = await uploadXMedia(posterPath); if (!mediaId) console.error('continuing without image') }
+const x = await postToX(tweet, null, mediaId)
+if (x.ok) {
+  console.log(`x post id=${x.id}`)
+  const linkReply = await postToX(`${PLATFORM_URL}`, x.id)
+  console.log(linkReply.ok ? `x link reply id=${linkReply.id}` : `x link reply failed: ${linkReply.status}`)
+} else {
+  console.error(`x post FAILED status=${x.status} body=${JSON.stringify(x.body).slice(0, 300)}`)
+}
 
 // ── publish-log.js update ──────────────────────────────────────────────
 let log = readFileSync(LOG_PATH, 'utf8')
