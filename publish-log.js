@@ -19,6 +19,7 @@ const PUBLISH_LOG = [
   { date: "2026-12-01", time: "10:49", platform: "X", slot: "morning-on-demand", url: "https://x.com/MedivisionPro/status/2127671302982975704", status: "published", text: "AI in radiology has an evaluation problem: everyone demos on easy cases. We regression-test every prompt version against 8 organ packs befor" },
   { date: "2026-12-01", time: "16:32", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/16", status: "published", text: "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use." },
   { date: "2026-12-01", time: "16:32", platform: "X", slot: "noon-on-demand", url: "https://x.com/MedivisionPro/status/2127757976337285277", status: "published", text: "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use." },
+  { date: "2026-12-01", time: "22:34", platform: "X", slot: "evening-on-demand", url: "https://x.com/MedivisionPro/status/2127849015307825356", status: "published", text: "Teleradiologists reading for multiple sites: what is the worst part of switching between facilities — different templates, different PACS, or different clinical questions? #teleradiology #radiology" },
 ];
 
 const UPCOMING = [
