@@ -91,8 +91,9 @@ if (SLOT === 'on-demand') {
 }
 
 // ── Content pick: 28-day cycle anchored on 2026-11-29 (Saturday) ───────
-const anchor = new Date('2026-11-29T00:00:00Z')
-const dayIndex = Math.max(0, Math.floor((istanbulNow - anchor) / 86400000)) % 28
+// FIX (2026-12-01): compare pure calendar dates in UTC to avoid the
+// local-midnight-vs-UTC-midnight off-by-one (was shifting the cycle back a day).
+const dayIndex = Math.max(0, Math.round((Date.UTC(y, m, d) - Date.UTC(2026, 10, 29)) / 86400000)) % 28
 const bank = JSON.parse(readFileSync(BANK_PATH, 'utf8'))
 const entry = bank.days[dayIndex]
 if (!entry || !entry[slot]) { console.error(`no content for day ${dayIndex} slot ${slot}`); process.exit(1) }
@@ -148,8 +149,10 @@ const line = `  { date: "${dateKey}", time: "${timeKey}", platform: "Telegram", 
 const xLine = x.ok
   ? `  { date: "${dateKey}", time: "${timeKey}", platform: "X", slot: "${slot}${slotSuffix}", url: "https://x.com/MedivisionPro/status/${x.id}", status: "published", text: ${JSON.stringify(entry[slot].slice(0, 140))} },\n`
   : `  { date: "${dateKey}", time: "${timeKey}", platform: "X", slot: "${slot}${slotSuffix}", url: "", status: "failed", text: ${JSON.stringify(('X post failed: HTTP ' + x.status + ' ' + JSON.stringify(x.body)).slice(0, 140))} },\n`
-if (!log.includes(anchorTxt)) { console.error('log anchor missing'); process.exit(1) }
-log = log.replace(anchorTxt, line + xLine + anchorTxt, 1)
+// FIX (2026-12-01): tolerate CRLF line endings in publish-log.js
+const anchorRe = /\];\r?\n\r?\nconst UPCOMING/
+if (!anchorRe.test(log)) { console.error('log anchor missing'); process.exit(1) }
+log = log.replace(anchorRe, line + xLine + '];\n\nconst UPCOMING', 1)
 writeFileSync(LOG_PATH, log)
 console.log('publish-log.js updated')
 
