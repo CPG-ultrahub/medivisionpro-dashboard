@@ -15,13 +15,10 @@ const PUBLISH_LOG = [
   { date: "2026-11-30", time: "20:41", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2127457977909039151", status: "published", text: "Call for feedback: radiologists, health IT engineers, medical-record specialists — we want rigorous constructive criticism, not praise." },
   { date: "2026-12-01", time: "03:22", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/14", status: "published", text: "The workflow: structured draft — consistency check — physician review — final approval. A human is always in the loop." },
   { date: "2026-12-01", time: "03:22", platform: "X", slot: "morning-on-demand", url: "https://x.com/MedivisionPro/status/2127558971481588087", status: "published", text: "The workflow: structured draft — consistency check — physician review — final approval. A human is always in the loop." },
-<<<<<<< HEAD
   { date: "2026-12-01", time: "10:49", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/15", status: "published", text: "AI in radiology has an evaluation problem: everyone demos on easy cases. We regression-test every prompt version against 8 organ packs befor" },
   { date: "2026-12-01", time: "10:49", platform: "X", slot: "morning-on-demand", url: "https://x.com/MedivisionPro/status/2127671302982975704", status: "published", text: "AI in radiology has an evaluation problem: everyone demos on easy cases. We regression-test every prompt version against 8 organ packs befor" },
-=======
   { date: "2026-12-01", time: "16:32", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/16", status: "published", text: "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use." },
   { date: "2026-12-01", time: "16:32", platform: "X", slot: "noon-on-demand", url: "https://x.com/MedivisionPro/status/2127757976337285277", status: "published", text: "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use." },
->>>>>>> fc94764 (noon publish 2026-12-01 (on-demand) + fix publisher dayIndex off-by-one + CRLF-tolerant log anchor)
 ];
 
 const UPCOMING = [
