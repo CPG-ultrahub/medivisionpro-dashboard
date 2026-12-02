@@ -22,6 +22,9 @@ const PUBLISH_LOG = [
   { date: "2026-12-01", time: "22:34", platform: "X", slot: "evening-on-demand", url: "https://x.com/MedivisionPro/status/2127849015307825356", status: "published", text: "Teleradiologists reading for multiple sites: what is the worst part of switching between facilities — different templates, different PACS, or different clinical questions? #teleradiology #radiology" },
   { date: "2026-12-02", time: "07:47", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/17", status: "published", text: "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The dif" },
   { date: "2026-12-02", time: "07:47", platform: "X", slot: "morning-on-demand", url: "https://x.com/MedivisionPro/status/2127987949614580134", status: "published", text: "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The dif" },
+  { date: "2026-12-02", time: "11:07", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/19", status: "published", text: "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not a disclaimer — it is the architecture." },
+  { date: "2026-12-02", time: "11:07", platform: "X", slot: "morning-on-demand", url: "https://x.com/MedivisionPro/status/2128036271872434383", status: "published", text: "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not a disclaimer — it is the architecture." },
+  { date: "2026-12-02", time: "11:08", platform: "X", slot: "morning-on-demand-link-reply", url: "https://x.com/MedivisionPro/status/2128038037229834500", status: "published", text: "https://app.medivisionpro.com/" },
 ];
 
 const UPCOMING = [
