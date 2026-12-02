@@ -20,6 +20,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-01", time: "16:32", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/16", status: "published", text: "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use." },
   { date: "2026-12-01", time: "16:32", platform: "X", slot: "noon-on-demand", url: "https://x.com/MedivisionPro/status/2127757976337285277", status: "published", text: "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use." },
   { date: "2026-12-01", time: "22:34", platform: "X", slot: "evening-on-demand", url: "https://x.com/MedivisionPro/status/2127849015307825356", status: "published", text: "Teleradiologists reading for multiple sites: what is the worst part of switching between facilities — different templates, different PACS, or different clinical questions? #teleradiology #radiology" },
+  { date: "2026-12-02", time: "07:47", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/17", status: "published", text: "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The dif" },
+  { date: "2026-12-02", time: "07:47", platform: "X", slot: "morning-on-demand", url: "https://x.com/MedivisionPro/status/2127987949614580134", status: "published", text: "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The dif" },
 ];
 
 const UPCOMING = [
