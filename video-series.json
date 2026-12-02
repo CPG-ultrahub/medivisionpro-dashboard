@@ -1,0 +1,34 @@
+{
+  "series": "MediVision workflow video — 4 parts",
+  "anchor": "2026-12-02T12:45:00+03:00",
+  "intervalHours": 6,
+  "platforms": ["X", "Telegram"],
+  "parts": {
+    "1": {
+      "file": "posters/videos/parts/workflow-part1.mp4",
+      "caption": "Part 1/4 — Ingestion: DICOM-native upload, ROI selection on any image or video frame, every modality in one tray. Studies arrive structured — not as loose screenshots. #radiology #radtwitter",
+      "slot": "workflow-part1",
+      "status": "published",
+      "xUrl": "https://x.com/MedivisionPro/status/2128062189932102099",
+      "tgUrl": "https://t.me/turdrugmart/22"
+    },
+    "2": {
+      "file": "posters/videos/parts/workflow-part2.mp4",
+      "caption": "Part 2/4 — Screening: two independent models (Gemini + MedGemma) vote on every organ region. Where they disagree, the discrepancy log records it — nothing unverified enters your draft. #radiology #AIinHealthcare",
+      "slot": "workflow-part2",
+      "status": "pending"
+    },
+    "3": {
+      "file": "posters/videos/parts/workflow-part3.mp4",
+      "caption": "Part 3/4 — Drafting: every sentence in the report is bound to its evidence — which image, which region, which model. Lines without evidence never reach the draft. #radiology",
+      "slot": "workflow-part3",
+      "status": "pending"
+    },
+    "4": {
+      "file": "posters/videos/parts/workflow-part4.mp4",
+      "caption": "Part 4/4 — Sign-off: consistency gates block contradictory exports. The radiologist edits, approves, and signs — in English, French, or Arabic. The final word is always human. #radtwitter",
+      "slot": "workflow-part4",
+      "status": "pending"
+    }
+  }
+}

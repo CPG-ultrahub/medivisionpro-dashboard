@@ -1,0 +1,54 @@
+name: Publish Workflow-Video Series Part
+
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: 'Part number to publish (2-4)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Resolve part definition
+        id: meta
+        run: |
+          PART="${{ inputs.part }}"
+          echo "file=$(node -e "console.log(require('./video-series.json').parts['$PART'].file)")" >> "$GITHUB_OUTPUT"
+          echo "caption<<EOF" >> "$GITHUB_OUTPUT"
+          node -e "console.log(require('./video-series.json').parts['$PART'].caption)" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "slot=$(node -e "console.log(require('./video-series.json').parts['$PART'].slot)")" >> "$GITHUB_OUTPUT"
+
+      - name: Publish part to X + Telegram and update log
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: node publish-video.mjs "${{ steps.meta.outputs.file }}" "${{ steps.meta.outputs.caption }}" "${{ steps.meta.outputs.slot }}"
+
+      - name: Mark part published in video-series.json
+        run: |
+          node -e "const fs=require('fs');const p='./video-series.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.parts['${{ inputs.part }}'].status='published';fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n')"
+
+      - name: Commit and push updated log + state
+        run: |
+          git config user.name "mv-publisher[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publish-log.js video-series.json
+          git commit -m "publish: workflow video part ${{ inputs.part }}" -q || echo "nothing to commit"
+          git pull --rebase -q origin main
+          git push origin HEAD:main -q
