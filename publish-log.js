@@ -31,6 +31,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-02", time: "12:26", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 403 {\"detail\":\"You are not allowed to create a Tweet with duplicate content.\",\"status\":403,\"title\":\"Forbidden\",\"type\":\"a" },
   { date: "2026-12-02", time: "12:42", platform: "Telegram", slot: "workflow-part1", url: "https://t.me/turdrugmart/22", status: "published", text: "Part 1/4 — Ingestion: DICOM-native upload, ROI selection on any image or video frame, every modality in one tray. Studies arrive structured " },
   { date: "2026-12-02", time: "12:42", platform: "X", slot: "workflow-part1", url: "https://x.com/MedivisionPro/status/2128062189932102099", status: "published", text: "Part 1/4 — Ingestion: DICOM-native upload, ROI selection on any image or video frame, every modality in one tray. Studies arrive structured " },
+  { date: "2026-12-02", time: "15:02", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/23", status: "published", text: "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signa" },
+  { date: "2026-12-02", time: "15:02", platform: "X", slot: "noon-on-demand", url: "https://x.com/MedivisionPro/status/2128097432298717289", status: "published", text: "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signa" },
 ];
 
 const UPCOMING = [
