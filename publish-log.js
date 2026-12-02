@@ -29,6 +29,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-02", time: "12:11", platform: "X", slot: "noon-video", url: "https://x.com/MedivisionPro/status/2128054194745606599", status: "published", text: "90 seconds inside the MediVision workflow: upload → triage → evidence-bound draft → consistency flags → radiologist sign-off. The AI drafts; the radiologist decides." },
   { date: "2026-12-02", time: "12:26", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/21", status: "published", text: "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The dif" },
   { date: "2026-12-02", time: "12:26", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 403 {\"detail\":\"You are not allowed to create a Tweet with duplicate content.\",\"status\":403,\"title\":\"Forbidden\",\"type\":\"a" },
+  { date: "2026-12-02", time: "12:42", platform: "Telegram", slot: "workflow-part1", url: "https://t.me/turdrugmart/22", status: "published", text: "Part 1/4 — Ingestion: DICOM-native upload, ROI selection on any image or video frame, every modality in one tray. Studies arrive structured " },
+  { date: "2026-12-02", time: "12:42", platform: "X", slot: "workflow-part1", url: "https://x.com/MedivisionPro/status/2128062189932102099", status: "published", text: "Part 1/4 — Ingestion: DICOM-native upload, ROI selection on any image or video frame, every modality in one tray. Studies arrive structured " },
 ];
 
 const UPCOMING = [
