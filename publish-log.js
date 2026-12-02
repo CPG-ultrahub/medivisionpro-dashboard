@@ -25,6 +25,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-02", time: "11:07", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/19", status: "published", text: "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not a disclaimer — it is the architecture." },
   { date: "2026-12-02", time: "11:07", platform: "X", slot: "morning-on-demand", url: "https://x.com/MedivisionPro/status/2128036271872434383", status: "published", text: "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not a disclaimer — it is the architecture." },
   { date: "2026-12-02", time: "11:08", platform: "X", slot: "morning-on-demand-link-reply", url: "https://x.com/MedivisionPro/status/2128038037229834500", status: "published", text: "https://app.medivisionpro.com/" },
+  { date: "2026-12-02", time: "12:11", platform: "Telegram", slot: "noon-video", url: "https://t.me/turdrugmart/20", status: "published", text: "90 seconds inside the MediVision workflow: upload → triage → evidence-bound draft → consistency flags → radiologist sign-off. The AI drafts; the radiologist decides." },
+  { date: "2026-12-02", time: "12:11", platform: "X", slot: "noon-video", url: "https://x.com/MedivisionPro/status/2128054194745606599", status: "published", text: "90 seconds inside the MediVision workflow: upload → triage → evidence-bound draft → consistency flags → radiologist sign-off. The AI drafts; the radiologist decides." },
 ];
 
 const UPCOMING = [
