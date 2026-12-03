@@ -35,6 +35,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-02", time: "17:31", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/24", status: "published", text: "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signa" },
   { date: "2026-12-02", time: "17:31", platform: "X", slot: "noon-on-demand", url: "https://x.com/MedivisionPro/status/2128134861269660068", status: "published", text: "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signa" },
   { date: "2026-12-02", time: "15:02", platform: "X", slot: "noon-on-demand", url: "https://x.com/MedivisionPro/status/2128097432298717289", status: "deleted", note: "Arabic pricing poster — removed per EN-only + no-pricing rules", text: "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signa" },
+  { date: "2026-12-03", time: "11:51", platform: "Telegram", slot: "morning", url: "https://t.me/turdrugmart/25", status: "published", text: "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not" },
+  { date: "2026-12-03", time: "11:51", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2128411902325719417", status: "published", text: "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not" },
 ];
 
 const UPCOMING = [
