@@ -17,9 +17,11 @@
     },
     "2": {
       "file": "posters/videos/parts/workflow-part2.mp4",
-      "caption": "Part 2/4 — Screening: two independent models (Gemini + MedGemma) vote on every organ region. Where they disagree, the discrepancy log records it — nothing unverified enters your draft. #radiology #AIinHealthcare",
+      "caption": "Part 2/4 — Screening: two independent AI models (primary + secondary) vote on every organ region. Where they disagree, the discrepancy log records it — nothing unverified enters your draft. #radiology #AIinHealthcare",
       "slot": "workflow-part2",
-      "status": "published"
+      "status": "published",
+      "xUrl": "https://x.com/MedivisionPro/status/2128437658938446312",
+      "tgUrl": "https://t.me/turdrugmart/28"
     },
     "3": {
       "file": "posters/videos/parts/workflow-part3.mp4",
