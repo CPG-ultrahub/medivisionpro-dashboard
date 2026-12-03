@@ -43,6 +43,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-03", time: "13:34", platform: "X", slot: "workflow-part2", url: "https://x.com/MedivisionPro/status/2128437658938446312", status: "published", text: "Part 2/4 — Screening: two independent AI models (primary + secondary) vote on every organ region. Where they disagree, the discrepancy log r" },
   { date: "2026-12-03", time: "12:15", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/27", status: "deleted", note: "duplicate of 11:51 morning post (poll bot re-fired same slot content); X twin rejected as duplicate", text: "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not" },
   { date: "2026-12-03", time: "12:15", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 403 {\"detail\":\"You are not allowed to create a Tweet with duplicate content.\",\"status\":403,\"title\":\"Forbidden\",\"type\":\"a" },
+  { date: "2026-12-03", time: "16:52", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/29", status: "published", text: "From raw study to structured draft: this is the before/after that matters — not the model, the structure." },
+  { date: "2026-12-03", time: "16:52", platform: "X", slot: "noon-on-demand", url: "https://x.com/MedivisionPro/status/2128487447898046878", status: "published", text: "From raw study to structured draft: this is the before/after that matters — not the model, the structure." },
 ];
 
 const UPCOMING = [
