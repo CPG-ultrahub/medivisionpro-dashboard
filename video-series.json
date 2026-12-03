@@ -2,7 +2,10 @@
   "series": "MediVision workflow video — 4 parts",
   "anchor": "2026-12-02T12:45:00+03:00",
   "intervalHours": 6,
-  "platforms": ["X", "Telegram"],
+  "platforms": [
+    "X",
+    "Telegram"
+  ],
   "parts": {
     "1": {
       "file": "posters/videos/parts/workflow-part1.mp4",
@@ -16,7 +19,7 @@
       "file": "posters/videos/parts/workflow-part2.mp4",
       "caption": "Part 2/4 — Screening: two independent models (Gemini + MedGemma) vote on every organ region. Where they disagree, the discrepancy log records it — nothing unverified enters your draft. #radiology #AIinHealthcare",
       "slot": "workflow-part2",
-      "status": "pending"
+      "status": "published"
     },
     "3": {
       "file": "posters/videos/parts/workflow-part3.mp4",
