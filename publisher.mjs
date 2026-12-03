@@ -99,12 +99,14 @@ const entry = bank.days[dayIndex]
 if (!entry || !entry[slot]) { console.error(`no content for day ${dayIndex} slot ${slot}`); process.exit(1) }
 
 // ── Hard publishing guard (owner rules 2026-12-03) ────────────────────
-// English-only captions AND no pricing/payment content, ever.
+// English-only captions AND no pricing/payment content AND never name
+// underlying AI vendors/models (say "primary + secondary AI models").
 function assertPublishable(text) {
   const problems = []
   if (/[\u0600-\u06FF]/.test(text)) problems.push('contains Arabic text')
   if (/\$|usd\b|pricing|\bprice\b|per[- ]report|pay(ment)?[- ]?(method|model|only)|credit[- ]?model/i.test(text))
     problems.push('contains pricing/payment content')
+  if (/\b(gemini|medgemma)\b/i.test(text)) problems.push('names an AI vendor/model (owner rule: use generic model naming)')
   if (problems.length) {
     console.error('PUBLISH BLOCKED by content guard:', problems.join('; '), '| text:', text.slice(0, 120))
     process.exit(2)

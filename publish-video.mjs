@@ -74,8 +74,9 @@ async function tgSendVideo(filePath, caption) {
 // ── main ──────────────────────────────────────────────────────────────
 const [videoPath, tweetText, slotLabel] = process.argv.slice(2)
 if (!videoPath || !tweetText) { console.error('usage: node publish-video.mjs <videoPath> <tweetText> [slot]'); process.exit(1) }
-// Hard guard (owner rules 2026-12-03): English-only, no pricing/payment content
-if (/[\u0600-\u06FF]/.test(tweetText) || /\$|usd\b|pricing|\bprice\b|per[- ]report|pay(ment)?[- ]?(method|model|only)|credit[- ]?model/i.test(tweetText)) {
+// Hard guard (owner rules 2026-12-03): English-only, no pricing/payment content,
+// never name underlying AI vendors/models (generic naming only)
+if (/[\u0600-\u06FF]/.test(tweetText) || /\$|usd\b|pricing|\bprice\b|per[- ]report|pay(ment)?[- ]?(method|model|only)|credit[- ]?model/i.test(tweetText) || /\b(gemini|medgemma)\b/i.test(tweetText)) {
   console.error('PUBLISH BLOCKED by content guard:', tweetText.slice(0, 120)); process.exit(2)
 }
 const slot = slotLabel || 'video'
