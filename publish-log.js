@@ -45,6 +45,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-03", time: "12:15", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 403 {\"detail\":\"You are not allowed to create a Tweet with duplicate content.\",\"status\":403,\"title\":\"Forbidden\",\"type\":\"a" },
   { date: "2026-12-03", time: "16:52", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/29", status: "published", text: "From raw study to structured draft: this is the before/after that matters — not the model, the structure." },
   { date: "2026-12-03", time: "16:52", platform: "X", slot: "noon-on-demand", url: "https://x.com/MedivisionPro/status/2128487447898046878", status: "published", text: "From raw study to structured draft: this is the before/after that matters — not the model, the structure." },
+  { date: "2026-12-03", time: "21:55", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/30", status: "published", text: "Radiology AI founders keep asking me: how do you get radiologists to trust a draft? My answer: show them where every sentence came from. Wha" },
+  { date: "2026-12-03", time: "21:55", platform: "X", slot: "evening-on-demand", url: "https://x.com/MedivisionPro/status/2128563913641857124", status: "published", text: "Radiology AI founders keep asking me: how do you get radiologists to trust a draft? My answer: show them where every sentence came from. Wha" },
 ];
 
 const UPCOMING = [
