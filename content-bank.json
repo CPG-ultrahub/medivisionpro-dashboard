@@ -1,40 +1,213 @@
 {
-  "_meta": {
-    "anchor": "2026-11-29",
-    "anchorDay": "Saturday",
-    "cycleDays": 28,
-    "language": "en",
-    "strategy": "v2 (2026-12-01): zero-follower growth — hook-first text, no links in main tweet (link goes in self-reply), noon = image post (5-poster rotation), evening = radiologist question, niche hashtags every post. Rewritten after diagnosis: impressions were 0-190 because a follower-less account gets no distribution; links were suppressed; no visuals."
+ "_meta": {
+  "anchor": "2026-11-29",
+  "anchorDay": "Saturday",
+  "cycleDays": 28,
+  "language": "en",
+  "strategy": "v2 (2026-12-01): zero-follower growth — hook-first text, no links in main tweet (link goes in self-reply), noon = image post (5-poster rotation), evening = radiologist question, niche hashtags every post. Rewritten after diagnosis: impressions were 0-190 because a follower-less account gets no distribution; links were suppressed; no visuals. HARD RULES (owner 2026-12-03): (1) English-only everywhere INCLUDING images/posters — no Arabic media ever. (2) NO pricing or payment-method content in any post — no $ prices, per-report fees, credit/payment promos. Posters verified EN & price-free.",
+  "posterPolicy": "All rotation posters are English-only and contain no pricing/payment content. Arabic posters removed 2026-12-03."
+ },
+ "posters": [
+  "posters/dicom-features-poster-EN.png",
+  "posters/reading-center-poster-EN.png",
+  "posters/medivision-infrastructure-map.png"
+ ],
+ "days": [
+  {
+   "day": "Saturday",
+   "morning": "A radiology report is a legal document, a clinical tool, and a billing artifact — all at once. Most AI tools optimize one of the three. We optimize for the one that protects the radiologist: the legal one. #radiology #radtwitter",
+   "noon": "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the radiologist.",
+   "image": 1,
+   "evening": "Radiologists: what is the one sentence you find yourself typing in almost every normal report? We are collecting the most repeated phrases in radiology — the results will surprise non-radiologists. #radtwitter #teleradiology"
   },
-  "posters": ["posters/Medivision-Pro-Max-Poster.png", "posters/dicom-features-poster-EN.png", "posters/medivision-infrastructure-map.png", "posters/telerad-ad-square.png", "posters/credit-model-poster.png"],
-  "days": [
-    { "day": "Saturday", "morning": "A radiology report is a legal document, a clinical tool, and a billing artifact — all at once. Most AI tools optimize one of the three. We optimize for the one that protects the radiologist: the legal one. #radiology #radtwitter", "noon": "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the radiologist.", "image": 0, "evening": "Radiologists: what is the one sentence you find yourself typing in almost every normal report? We are collecting the most repeated phrases in radiology — the results will surprise non-radiologists. #radtwitter #teleradiology" },
-    { "day": "Sunday", "morning": "The most dangerous sentence in a radiology report is not a false positive. It is a copied sentence from last year's report that no one re-checked. Copy-forward is the silent failure mode. #radiology #medicalimaging", "noon": "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use.", "image": 1, "evening": "Question for #radres and staff radiologists: what percentage of your report do you actually re-read before signing? Be honest — we are building tools for the real workflow, not the ideal one. #radiology" },
-    { "day": "Monday", "morning": "AI in radiology has an evaluation problem: everyone demos on easy cases. We regression-test every prompt version against 8 organ packs before it touches a draft. Boring? Yes. That is the point. #AIinHealthcare #radiology", "noon": "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs.", "image": 2, "evening": "Teleradiologists reading for multiple sites: what is the worst part of switching between facilities — different templates, different PACS, or different clinical questions? #teleradiology #radiology" },
-    { "day": "Tuesday", "morning": "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The difference is not style — it is diagnostic thinking. #radtwitter #radiology", "noon": "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signatory.", "image": 4, "evening": "Have you ever caught a report going out with a finding that contradicted the clinical question? What caught it — a checklist, a colleague, or luck? #radiology #patientsafety" },
-    { "day": "Wednesday", "morning": "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not a disclaimer — it is the architecture. #AIinHealthcare #medicalimaging", "noon": "From raw study to structured draft: this is the before/after that matters — not the model, the structure.", "image": 0, "evening": "Radiology AI founders keep asking me: how do you get radiologists to trust a draft? My answer: show them where every sentence came from. What builds trust for you? #radtwitter" },
-    { "day": "Thursday", "morning": "The fastest way to spot an overclaiming AI tool: it never says 'unevaluable'. A real reporting system states limits explicitly — in the report, not in a footnote. #radiology #AIinHealthcare", "noon": "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan.", "image": 3, "evening": "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something else? #radtwitter #radiology" },
-    { "day": "Friday", "morning": "Weekly transparency note: what we shipped, what broke, and what we learned — because a medical tool earns trust the way a radiologist does: by documenting everything. #buildinpublic #healthtech", "noon": "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging.", "image": 1, "evening": "What is the most under-appreciated skill in radiology reporting? We think it is writing the negative findings clearly — saying what is NOT there, precisely. #radiology" },
-    { "day": "Saturday", "morning": "Consistency is the hidden workload of radiology: the same phrasing, retyped, hundreds of times a week. Radiologists are not tired of reading images. They are tired of retyping. #radtwitter #radiology", "noon": "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the radiologist.", "image": 0, "evening": "Radiologists: dictation, template macros, or AI draft — which saves you the most time per report right now? And what is the catch? #radiology #medicalimaging" },
-    { "day": "Sunday", "morning": "Report turnaround is a patient-care metric, not an admin one. Every hour a report waits is an hour a treatment decision waits. #radiology #patientsafety", "noon": "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use.", "image": 1, "evening": "Question for residents: what did you get wrong most in your first 100 reports — technique descriptions, laterality, or impression structure? #radres #radiology" },
-    { "day": "Monday", "morning": "Two models read every study before the radiologist sees it: one proposes, one audits. When they disagree, the disagreement goes in the report, not in the trash. That is the whole design. #AIinHealthcare #radiology", "noon": "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs.", "image": 2, "evening": "Site radiologists vs teleradiologists: who feels the reporting backlog more — and what would actually fix it where you work? #teleradiology #radiology" },
-    { "day": "Tuesday", "morning": "The best radiology reports are boring: clear structure, neutral language, explicit limits. Excitement in a report is a red flag. #radiology #radtwitter", "noon": "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signatory.", "image": 4, "evening": "What is the strangest 'clinical question' you have ever received on a requisition? We collect these — the best ones teach better than any guideline. #radtwitter #radiology" },
-    { "day": "Wednesday", "morning": "We treat every draft sentence like a citation: it must trace back to a slice. If it cannot, it does not ship. Provenance is not a feature — it is the minimum bar for clinical text. #AIinHealthcare #medicalimaging", "noon": "From raw study to structured draft: this is the before/after that matters — not the model, the structure.", "image": 0, "evening": "Radiologists over 50 and under 35: do you experience AI drafting tools differently? Genuinely curious whether training era changes trust patterns. #radiology #radtwitter" },
-    { "day": "Thursday", "morning": "An impression that says 'no acute finding' while the findings list three chronic ones is a contradiction — and contradictions should be caught by the tool, not the lawyer. #radiology #patientsafety", "noon": "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan.", "image": 3, "evening": "What would make you actually test an AI reporting assistant for a week — free access, a colleague's recommendation, or proof it catches your own near-misses? #radiology #AIinHealthcare" },
-    { "day": "Friday", "morning": "Transparency weekly: engineering progress, evaluation results, treasury use — published because a medical AI company is only as trustworthy as its audit trail. #buildinpublic #healthtech", "noon": "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging.", "image": 1, "evening": "It is Friday — open floor: ask us anything about how clinician-supervised AI reporting actually works. Hard questions preferred. #radtwitter #radiology" },
-    { "day": "Saturday", "morning": "A radiology report is a legal document, a clinical tool, and a billing artifact — all at once. Most AI tools optimize one of the three. We optimize for the one that protects the radiologist: the legal one. #radiology #radtwitter", "noon": "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the radiologist.", "image": 0, "evening": "Radiologists: what is the one sentence you find yourself typing in almost every normal report? We are collecting the most repeated phrases in radiology — the results will surprise non-radiologists. #radtwitter #teleradiology" },
-    { "day": "Sunday", "morning": "The most dangerous sentence in a radiology report is not a false positive. It is a copied sentence from last year's report that no one re-checked. Copy-forward is the silent failure mode. #radiology #medicalimaging", "noon": "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use.", "image": 1, "evening": "Question for #radres and staff radiologists: what percentage of your report do you actually re-read before signing? Be honest — we are building tools for the real workflow, not the ideal one. #radiology" },
-    { "day": "Monday", "morning": "AI in radiology has an evaluation problem: everyone demos on easy cases. We regression-test every prompt version against 8 organ packs before it touches a draft. Boring? Yes. That is the point. #AIinHealthcare #radiology", "noon": "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs.", "image": 2, "evening": "Teleradiologists reading for multiple sites: what is the worst part of switching between facilities — different templates, different PACS, or different clinical questions? #teleradiology #radiology" },
-    { "day": "Tuesday", "morning": "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The difference is not style — it is diagnostic thinking. #radtwitter #radiology", "noon": "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signatory.", "image": 4, "evening": "Have you ever caught a report going out with a finding that contradicted the clinical question? What caught it — a checklist, a colleague, or luck? #radiology #patientsafety" },
-    { "day": "Wednesday", "morning": "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not a disclaimer — it is the architecture. #AIinHealthcare #medicalimaging", "noon": "From raw study to structured draft: this is the before/after that matters — not the model, the structure.", "image": 0, "evening": "Radiology AI founders keep asking me: how do you get radiologists to trust a draft? My answer: show them where every sentence came from. What builds trust for you? #radtwitter" },
-    { "day": "Thursday", "morning": "The fastest way to spot an overclaiming AI tool: it never says 'unevaluable'. A real reporting system states limits explicitly — in the report, not in a footnote. #radiology #AIinHealthcare", "noon": "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan.", "image": 3, "evening": "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something else? #radtwitter #radiology" },
-    { "day": "Friday", "morning": "Weekly transparency note: what we shipped, what broke, and what we learned — because a medical tool earns trust the way a radiologist does: by documenting everything. #buildinpublic #healthtech", "noon": "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging.", "image": 1, "evening": "What is the most under-appreciated skill in radiology reporting? We think it is writing the negative findings clearly — saying what is NOT there, precisely. #radiology" },
-    { "day": "Saturday", "morning": "Consistency is the hidden workload of radiology: the same phrasing, retyped, hundreds of times a week. Radiologists are not tired of reading images. They are tired of retyping. #radtwitter #radiology", "noon": "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the radiologist.", "image": 0, "evening": "Radiologists: dictation, template macros, or AI draft — which saves you the most time per report right now? And what is the catch? #radiology #medicalimaging" },
-    { "day": "Sunday", "morning": "Report turnaround is a patient-care metric, not an admin one. Every hour a report waits is an hour a treatment decision waits. #radiology #patientsafety", "noon": "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use.", "image": 1, "evening": "Question for residents: what did you get wrong most in your first 100 reports — technique descriptions, laterality, or impression structure? #radres #radiology" },
-    { "day": "Monday", "morning": "Two models read every study before the radiologist sees it: one proposes, one audits. When they disagree, the disagreement goes in the report, not in the trash. That is the whole design. #AIinHealthcare #radiology", "noon": "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs.", "image": 2, "evening": "Site radiologists vs teleradiologists: who feels the reporting backlog more — and what would actually fix it where you work? #teleradiology #radiology" },
-    { "day": "Tuesday", "morning": "The best radiology reports are boring: clear structure, neutral language, explicit limits. Excitement in a report is a red flag. #radiology #radtwitter", "noon": "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signatory.", "image": 4, "evening": "What is the strangest 'clinical question' you have ever received on a requisition? We collect these — the best ones teach better than any guideline. #radtwitter #radiology" },
-    { "day": "Wednesday", "morning": "We treat every draft sentence like a citation: it must trace back to a slice. If it cannot, it does not ship. Provenance is not a feature — it is the minimum bar for clinical text. #AIinHealthcare #medicalimaging", "noon": "From raw study to structured draft: this is the before/after that matters — not the model, the structure.", "image": 0, "evening": "Radiologists over 50 and under 35: do you experience AI drafting tools differently? Genuinely curious whether training era changes trust patterns. #radiology #radtwitter" },
-    { "day": "Thursday", "morning": "An impression that says 'no acute finding' while the findings list three chronic ones is a contradiction — and contradictions should be caught by the tool, not the lawyer. #radiology #patientsafety", "noon": "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan.", "image": 3, "evening": "What would make you actually test an AI reporting assistant for a week — free access, a colleague's recommendation, or proof it catches your own near-misses? #radiology #AIinHealthcare" },
-    { "day": "Friday", "morning": "Transparency weekly: engineering progress, evaluation results, treasury use — published because a medical AI company is only as trustworthy as its audit trail. #buildinpublic #healthtech", "noon": "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging.", "image": 1, "evening": "It is Friday — open floor: ask us anything about how clinician-supervised AI reporting actually works. Hard questions preferred. #radtwitter #radiology" }
-  ]
+  {
+   "day": "Sunday",
+   "morning": "The most dangerous sentence in a radiology report is not a false positive. It is a copied sentence from last year's report that no one re-checked. Copy-forward is the silent failure mode. #radiology #medicalimaging",
+   "noon": "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use.",
+   "image": 0,
+   "evening": "Question for #radres and staff radiologists: what percentage of your report do you actually re-read before signing? Be honest — we are building tools for the real workflow, not the ideal one. #radiology"
+  },
+  {
+   "day": "Monday",
+   "morning": "AI in radiology has an evaluation problem: everyone demos on easy cases. We regression-test every prompt version against 8 organ packs before it touches a draft. Boring? Yes. That is the point. #AIinHealthcare #radiology",
+   "noon": "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs.",
+   "image": 2,
+   "evening": "Teleradiologists reading for multiple sites: what is the worst part of switching between facilities — different templates, different PACS, or different clinical questions? #teleradiology #radiology"
+  },
+  {
+   "day": "Tuesday",
+   "morning": "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The difference is not style — it is diagnostic thinking. #radtwitter #radiology",
+   "noon": "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signatory.",
+   "image": 0,
+   "evening": "Have you ever caught a report going out with a finding that contradicted the clinical question? What caught it — a checklist, a colleague, or luck? #radiology #patientsafety"
+  },
+  {
+   "day": "Wednesday",
+   "morning": "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not a disclaimer — it is the architecture. #AIinHealthcare #medicalimaging",
+   "noon": "From raw study to structured draft: this is the before/after that matters — not the model, the structure.",
+   "image": 1,
+   "evening": "Radiology AI founders keep asking me: how do you get radiologists to trust a draft? My answer: show them where every sentence came from. What builds trust for you? #radtwitter"
+  },
+  {
+   "day": "Thursday",
+   "morning": "The fastest way to spot an overclaiming AI tool: it never says 'unevaluable'. A real reporting system states limits explicitly — in the report, not in a footnote. #radiology #AIinHealthcare",
+   "noon": "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan.",
+   "image": 1,
+   "evening": "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something else? #radtwitter #radiology"
+  },
+  {
+   "day": "Friday",
+   "morning": "Weekly transparency note: what we shipped, what broke, and what we learned — because a medical tool earns trust the way a radiologist does: by documenting everything. #buildinpublic #healthtech",
+   "noon": "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging.",
+   "image": 0,
+   "evening": "What is the most under-appreciated skill in radiology reporting? We think it is writing the negative findings clearly — saying what is NOT there, precisely. #radiology"
+  },
+  {
+   "day": "Saturday",
+   "morning": "Consistency is the hidden workload of radiology: the same phrasing, retyped, hundreds of times a week. Radiologists are not tired of reading images. They are tired of retyping. #radtwitter #radiology",
+   "noon": "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the radiologist.",
+   "image": 1,
+   "evening": "Radiologists: dictation, template macros, or AI draft — which saves you the most time per report right now? And what is the catch? #radiology #medicalimaging"
+  },
+  {
+   "day": "Sunday",
+   "morning": "Report turnaround is a patient-care metric, not an admin one. Every hour a report waits is an hour a treatment decision waits. #radiology #patientsafety",
+   "noon": "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use.",
+   "image": 0,
+   "evening": "Question for residents: what did you get wrong most in your first 100 reports — technique descriptions, laterality, or impression structure? #radres #radiology"
+  },
+  {
+   "day": "Monday",
+   "morning": "Two models read every study before the radiologist sees it: one proposes, one audits. When they disagree, the disagreement goes in the report, not in the trash. That is the whole design. #AIinHealthcare #radiology",
+   "noon": "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs.",
+   "image": 2,
+   "evening": "Site radiologists vs teleradiologists: who feels the reporting backlog more — and what would actually fix it where you work? #teleradiology #radiology"
+  },
+  {
+   "day": "Tuesday",
+   "morning": "The best radiology reports are boring: clear structure, neutral language, explicit limits. Excitement in a report is a red flag. #radiology #radtwitter",
+   "noon": "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signatory.",
+   "image": 0,
+   "evening": "What is the strangest 'clinical question' you have ever received on a requisition? We collect these — the best ones teach better than any guideline. #radtwitter #radiology"
+  },
+  {
+   "day": "Wednesday",
+   "morning": "We treat every draft sentence like a citation: it must trace back to a slice. If it cannot, it does not ship. Provenance is not a feature — it is the minimum bar for clinical text. #AIinHealthcare #medicalimaging",
+   "noon": "From raw study to structured draft: this is the before/after that matters — not the model, the structure.",
+   "image": 1,
+   "evening": "Radiologists over 50 and under 35: do you experience AI drafting tools differently? Genuinely curious whether training era changes trust patterns. #radiology #radtwitter"
+  },
+  {
+   "day": "Thursday",
+   "morning": "An impression that says 'no acute finding' while the findings list three chronic ones is a contradiction — and contradictions should be caught by the tool, not the lawyer. #radiology #patientsafety",
+   "noon": "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan.",
+   "image": 1,
+   "evening": "What would make you actually test an AI reporting assistant for a week — free access, a colleague's recommendation, or proof it catches your own near-misses? #radiology #AIinHealthcare"
+  },
+  {
+   "day": "Friday",
+   "morning": "Transparency weekly: engineering progress, evaluation results, treasury use — published because a medical AI company is only as trustworthy as its audit trail. #buildinpublic #healthtech",
+   "noon": "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging.",
+   "image": 0,
+   "evening": "It is Friday — open floor: ask us anything about how clinician-supervised AI reporting actually works. Hard questions preferred. #radtwitter #radiology"
+  },
+  {
+   "day": "Saturday",
+   "morning": "A radiology report is a legal document, a clinical tool, and a billing artifact — all at once. Most AI tools optimize one of the three. We optimize for the one that protects the radiologist: the legal one. #radiology #radtwitter",
+   "noon": "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the radiologist.",
+   "image": 1,
+   "evening": "Radiologists: what is the one sentence you find yourself typing in almost every normal report? We are collecting the most repeated phrases in radiology — the results will surprise non-radiologists. #radtwitter #teleradiology"
+  },
+  {
+   "day": "Sunday",
+   "morning": "The most dangerous sentence in a radiology report is not a false positive. It is a copied sentence from last year's report that no one re-checked. Copy-forward is the silent failure mode. #radiology #medicalimaging",
+   "noon": "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use.",
+   "image": 0,
+   "evening": "Question for #radres and staff radiologists: what percentage of your report do you actually re-read before signing? Be honest — we are building tools for the real workflow, not the ideal one. #radiology"
+  },
+  {
+   "day": "Monday",
+   "morning": "AI in radiology has an evaluation problem: everyone demos on easy cases. We regression-test every prompt version against 8 organ packs before it touches a draft. Boring? Yes. That is the point. #AIinHealthcare #radiology",
+   "noon": "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs.",
+   "image": 2,
+   "evening": "Teleradiologists reading for multiple sites: what is the worst part of switching between facilities — different templates, different PACS, or different clinical questions? #teleradiology #radiology"
+  },
+  {
+   "day": "Tuesday",
+   "morning": "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The difference is not style — it is diagnostic thinking. #radtwitter #radiology",
+   "noon": "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signatory.",
+   "image": 0,
+   "evening": "Have you ever caught a report going out with a finding that contradicted the clinical question? What caught it — a checklist, a colleague, or luck? #radiology #patientsafety"
+  },
+  {
+   "day": "Wednesday",
+   "morning": "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not a disclaimer — it is the architecture. #AIinHealthcare #medicalimaging",
+   "noon": "From raw study to structured draft: this is the before/after that matters — not the model, the structure.",
+   "image": 1,
+   "evening": "Radiology AI founders keep asking me: how do you get radiologists to trust a draft? My answer: show them where every sentence came from. What builds trust for you? #radtwitter"
+  },
+  {
+   "day": "Thursday",
+   "morning": "The fastest way to spot an overclaiming AI tool: it never says 'unevaluable'. A real reporting system states limits explicitly — in the report, not in a footnote. #radiology #AIinHealthcare",
+   "noon": "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan.",
+   "image": 1,
+   "evening": "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something else? #radtwitter #radiology"
+  },
+  {
+   "day": "Friday",
+   "morning": "Weekly transparency note: what we shipped, what broke, and what we learned — because a medical tool earns trust the way a radiologist does: by documenting everything. #buildinpublic #healthtech",
+   "noon": "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging.",
+   "image": 0,
+   "evening": "What is the most under-appreciated skill in radiology reporting? We think it is writing the negative findings clearly — saying what is NOT there, precisely. #radiology"
+  },
+  {
+   "day": "Saturday",
+   "morning": "Consistency is the hidden workload of radiology: the same phrasing, retyped, hundreds of times a week. Radiologists are not tired of reading images. They are tired of retyping. #radtwitter #radiology",
+   "noon": "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the radiologist.",
+   "image": 1,
+   "evening": "Radiologists: dictation, template macros, or AI draft — which saves you the most time per report right now? And what is the catch? #radiology #medicalimaging"
+  },
+  {
+   "day": "Sunday",
+   "morning": "Report turnaround is a patient-care metric, not an admin one. Every hour a report waits is an hour a treatment decision waits. #radiology #patientsafety",
+   "noon": "DICOM-native ingestion, ROI selection, structured Findings and Impression — the reporting layer that sits downstream of every modality you already use.",
+   "image": 0,
+   "evening": "Question for residents: what did you get wrong most in your first 100 reports — technique descriptions, laterality, or impression structure? #radres #radiology"
+  },
+  {
+   "day": "Monday",
+   "morning": "Two models read every study before the radiologist sees it: one proposes, one audits. When they disagree, the disagreement goes in the report, not in the trash. That is the whole design. #AIinHealthcare #radiology",
+   "noon": "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs.",
+   "image": 2,
+   "evening": "Site radiologists vs teleradiologists: who feels the reporting backlog more — and what would actually fix it where you work? #teleradiology #radiology"
+  },
+  {
+   "day": "Tuesday",
+   "morning": "The best radiology reports are boring: clear structure, neutral language, explicit limits. Excitement in a report is a red flag. #radiology #radtwitter",
+   "noon": "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signatory.",
+   "image": 0,
+   "evening": "What is the strangest 'clinical question' you have ever received on a requisition? We collect these — the best ones teach better than any guideline. #radtwitter #radiology"
+  },
+  {
+   "day": "Wednesday",
+   "morning": "We treat every draft sentence like a citation: it must trace back to a slice. If it cannot, it does not ship. Provenance is not a feature — it is the minimum bar for clinical text. #AIinHealthcare #medicalimaging",
+   "noon": "From raw study to structured draft: this is the before/after that matters — not the model, the structure.",
+   "image": 1,
+   "evening": "Radiologists over 50 and under 35: do you experience AI drafting tools differently? Genuinely curious whether training era changes trust patterns. #radiology #radtwitter"
+  },
+  {
+   "day": "Thursday",
+   "morning": "An impression that says 'no acute finding' while the findings list three chronic ones is a contradiction — and contradictions should be caught by the tool, not the lawyer. #radiology #patientsafety",
+   "noon": "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan.",
+   "image": 1,
+   "evening": "What would make you actually test an AI reporting assistant for a week — free access, a colleague's recommendation, or proof it catches your own near-misses? #radiology #AIinHealthcare"
+  },
+  {
+   "day": "Friday",
+   "morning": "Transparency weekly: engineering progress, evaluation results, treasury use — published because a medical AI company is only as trustworthy as its audit trail. #buildinpublic #healthtech",
+   "noon": "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging.",
+   "image": 0,
+   "evening": "It is Friday — open floor: ask us anything about how clinician-supervised AI reporting actually works. Hard questions preferred. #radtwitter #radiology"
+  }
+ ]
 }

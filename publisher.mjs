@@ -98,6 +98,20 @@ const bank = JSON.parse(readFileSync(BANK_PATH, 'utf8'))
 const entry = bank.days[dayIndex]
 if (!entry || !entry[slot]) { console.error(`no content for day ${dayIndex} slot ${slot}`); process.exit(1) }
 
+// ── Hard publishing guard (owner rules 2026-12-03) ────────────────────
+// English-only captions AND no pricing/payment content, ever.
+function assertPublishable(text) {
+  const problems = []
+  if (/[\u0600-\u06FF]/.test(text)) problems.push('contains Arabic text')
+  if (/\$|usd\b|pricing|\bprice\b|per[- ]report|pay(ment)?[- ]?(method|model|only)|credit[- ]?model/i.test(text))
+    problems.push('contains pricing/payment content')
+  if (problems.length) {
+    console.error('PUBLISH BLOCKED by content guard:', problems.join('; '), '| text:', text.slice(0, 120))
+    process.exit(2)
+  }
+}
+assertPublishable(entry[slot])
+
 // v2 strategy (2026-12-01): main post carries NO link (algorithm suppression);
 // the platform link goes in a self-reply. Noon slot posts an image.
 const isImageSlot = slot === 'noon' && entry.image !== undefined && bank.posters?.[entry.image]
