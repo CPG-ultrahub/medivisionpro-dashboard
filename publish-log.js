@@ -51,6 +51,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-04", time: "10:42", platform: "X", slot: "morning-on-demand", url: "https://x.com/MedivisionPro/status/2128756837923074273", status: "published", text: "The fastest way to spot an overclaiming AI tool: it never says 'unevaluable'. A real reporting system states limits explicitly — in the repo" },
   { date: "2026-12-04", time: "15:00", platform: "Telegram", slot: "workflow-part3", url: "https://t.me/turdrugmart/34", status: "published", text: "Part 3/4 — Drafting: every sentence in the report is bound to its evidence — which image, which region, which model. Lines without evidence " },
   { date: "2026-12-04", time: "15:00", platform: "X", slot: "workflow-part3", url: "https://x.com/MedivisionPro/status/2128821698803691524", status: "published", text: "Part 3/4 — Drafting: every sentence in the report is bound to its evidence — which image, which region, which model. Lines without evidence " },
+  { date: "2026-12-04", time: "19:09", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/36", status: "published", text: "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something els" },
+  { date: "2026-12-04", time: "19:09", platform: "X", slot: "evening-on-demand", url: "https://x.com/MedivisionPro/status/2128884316855791688", status: "published", text: "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something els" },
 ];
 
 const UPCOMING = [
