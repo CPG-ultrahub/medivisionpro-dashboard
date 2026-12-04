@@ -53,6 +53,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-04", time: "15:00", platform: "X", slot: "workflow-part3", url: "https://x.com/MedivisionPro/status/2128821698803691524", status: "published", text: "Part 3/4 — Drafting: every sentence in the report is bound to its evidence — which image, which region, which model. Lines without evidence " },
   { date: "2026-12-04", time: "19:09", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/36", status: "published", text: "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something els" },
   { date: "2026-12-04", time: "19:09", platform: "X", slot: "evening-on-demand", url: "https://x.com/MedivisionPro/status/2128884316855791688", status: "published", text: "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something els" },
+  { date: "2026-12-04", time: "22:54", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/37", status: "published", text: "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something els" },
+  { date: "2026-12-04", time: "22:54", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 403 {\"detail\":\"You are not allowed to create a Tweet with duplicate content.\",\"status\":403,\"title\":\"Forbidden\",\"type\":\"a" },
 ];
 
 const UPCOMING = [
