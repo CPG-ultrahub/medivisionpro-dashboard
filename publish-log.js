@@ -65,6 +65,7 @@ const PUBLISH_LOG = [
   { date: "2026-12-05", time: "12:13", platform: "X", slot: "morning-story", url: "https://x.com/MedivisionPro/status/2129142072355516738", status: "published", text: "Why we started MediVision: radiologists were drowning in report volume..." },
   { date: "2026-12-05", time: "12:14", platform: "Telegram", slot: "noon-evidence", url: "https://t.me/turdrugmart", status: "published", text: "Radiologists do not need another black-box summary. Every sentence tagged to its slice, region, and source." },
   { date: "2026-12-05", time: "12:14", platform: "X", slot: "noon-evidence", url: "https://x.com/MedivisionPro/status/2129142244712067449", status: "published", text: "Radiologists do not need another black-box summary. Every sentence tagged to its slice, region, and source." },
+  { date: "2026-12-05", time: "14:52", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2129182144958476710", status: "published", text: "MediVision is a team building clinician-supervised drafting tools—not autonomous diagnosis. We publish monthly use-of-funds reports. Multisig treasury: 0xd0a6694892d7439BC8b9fc03Fdd7E54293f49c89. Supporter badges are donation receipts only." },
 ];
 
 const UPCOMING = [
