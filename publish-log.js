@@ -71,6 +71,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-05", time: "20:34", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2129267674173603892", status: "published", text: "Radiologists and health IT engineers: which report section takes the most time when work piles up—structuring Findings, checking Comparisons, or refining the Impression? Share where drafting support would help most. #Radiology #HealthTech" },
   { date: "2026-12-05", time: "22:30", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/45", status: "published", text: "What is the most under-appreciated skill in radiology reporting? We think it is writing the negative findings clearly — saying what is NOT t" },
   { date: "2026-12-05", time: "22:30", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-06", time: "02:20", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/46", status: "published", text: "Consistency is the hidden workload of radiology: the same phrasing, retyped, hundreds of times a week. Radiologists are not tired of reading" },
+  { date: "2026-12-06", time: "02:20", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
