@@ -66,6 +66,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-05", time: "12:14", platform: "Telegram", slot: "noon-evidence", url: "https://t.me/turdrugmart", status: "published", text: "Radiologists do not need another black-box summary. Every sentence tagged to its slice, region, and source." },
   { date: "2026-12-05", time: "12:14", platform: "X", slot: "noon-evidence", url: "https://x.com/MedivisionPro/status/2129142244712067449", status: "published", text: "Radiologists do not need another black-box summary. Every sentence tagged to its slice, region, and source." },
   { date: "2026-12-05", time: "14:52", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2129182144958476710", status: "published", text: "MediVision is a team building clinician-supervised drafting tools—not autonomous diagnosis. We publish monthly use-of-funds reports. Multisig treasury: 0xd0a6694892d7439BC8b9fc03Fdd7E54293f49c89. Supporter badges are donation receipts only." },
+  { date: "2026-12-05", time: "19:28", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/44", status: "published", text: "What is the most under-appreciated skill in radiology reporting? We think it is writing the negative findings clearly — saying what is NOT t" },
+  { date: "2026-12-05", time: "19:28", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
