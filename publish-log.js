@@ -74,6 +74,7 @@ const PUBLISH_LOG = [
   { date: "2026-12-06", time: "02:20", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/46", status: "published", text: "Consistency is the hidden workload of radiology: the same phrasing, retyped, hundreds of times a week. Radiologists are not tired of reading" },
   { date: "2026-12-06", time: "02:20", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-06", time: "10:26", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2129477555870740583", status: "published", text: "Decision support is not autonomous diagnosis. MediVision helps draft structured radiology reports for clinician review; it does not replace radiologists or provide medical advice. Final interpretation and approval remain with the radiologist. #Radiology #HealthTech" },
+  { date: "2026-12-06", time: "14:51", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2129543856807170459", status: "published", text: "Why doesn’t MediVision use patient data in public demos? Privacy is a governance boundary, not a slogan. We use synthetic or de-identified examples, keep clinician review mandatory, and state product limits openly. #Radiology #HealthTech" },
 ];
 
 const UPCOMING = [
