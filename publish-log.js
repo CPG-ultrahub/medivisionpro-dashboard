@@ -79,6 +79,7 @@ const PUBLISH_LOG = [
   { date: "2026-12-07", time: "02:28", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-07", time: "09:26", platform: "X", slot: "repost", url: "https://x.com/MedivisionPro/status/2129826030127091941", status: "published", text: "Quote-repost of @MaddiWulfeckMD CTA case (98 likes, 60K views): Case-based teaching builds the tip-off reflex; AI drafting tools should sharpen it, never skip it." },
   { date: "2026-12-07", time: "15:10", platform: "X", slot: "promo", url: "https://x.com/MedivisionPro/status/2129910975566655785", status: "published", text: "MediVision's 30–90 second workflow: upload → triage → evidence-bound draft → radiologist sign-off. Built for decision support, with the radiologist reviewing and approving every final report. https://app.medivisionpro.com/ #radiology #radtwitter" },
+  { date: "2026-12-07", time: "21:00", platform: "X", slot: "value", url: "https://x.com/MedivisionPro/status/2129996165324181916", status: "published", text: "\"Unevaluable\" is not enough. A useful draft names why: anatomy not included, motion artifact, or a protocol that cannot address the clinical question. Specific limits beat vague disclaimers—and silent \"normal.\" Which limitation is omitted most often? #radtwitter #radiology" },
 ];
 
 const UPCOMING = [
