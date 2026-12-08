@@ -84,6 +84,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-07", time: "23:55", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-08", time: "03:47", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/49", status: "published", text: "Two models read every study before the radiologist sees it: one proposes, one audits. When they disagree, the disagreement goes in the repor" },
   { date: "2026-12-08", time: "03:47", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-08", time: "08:43", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/50", status: "published", text: "Two models read every study before the radiologist sees it: one proposes, one audits. When they disagree, the disagreement goes in the repor" },
+  { date: "2026-12-08", time: "08:43", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
