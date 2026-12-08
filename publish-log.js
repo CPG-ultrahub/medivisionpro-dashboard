@@ -82,6 +82,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-07", time: "21:00", platform: "X", slot: "value", url: "https://x.com/MedivisionPro/status/2129996165324181916", status: "published", text: "\"Unevaluable\" is not enough. A useful draft names why: anatomy not included, motion artifact, or a protocol that cannot address the clinical question. Specific limits beat vague disclaimers—and silent \"normal.\" Which limitation is omitted most often? #radtwitter #radiology" },
   { date: "2026-12-07", time: "23:55", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/48", status: "published", text: "Question for residents: what did you get wrong most in your first 100 reports — technique descriptions, laterality, or impression structure?" },
   { date: "2026-12-07", time: "23:55", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-08", time: "03:47", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/49", status: "published", text: "Two models read every study before the radiologist sees it: one proposes, one audits. When they disagree, the disagreement goes in the repor" },
+  { date: "2026-12-08", time: "03:47", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
