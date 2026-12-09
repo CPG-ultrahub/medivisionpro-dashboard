@@ -94,6 +94,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-09", time: "05:48", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-09", time: "10:30", platform: "X", slot: "repost", url: "https://x.com/GhanehF/status/2129237865100124424", status: "published", text: "Retweet of @GhanehF DVT ultrasound teaching (58 likes, 2.8K views): spectral Doppler can provide clues to more proximal occlusion. Quote interface unavailable; plain repost used." },
   { date: "2026-12-09", time: "20:34", platform: "X", slot: "value", url: "https://x.com/MedivisionPro/status/2130717380821266830", status: "published", text: "Rotation can mimic a finding. In a synthetic AP pelvis case, compare the obturator foramina and iliac wings before judging joint-space asymmetry; positioning alone can create apparent differences. What is your first positioning check? #radtwitter #radiology" },
+  { date: "2026-12-10", time: "01:37", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/54", status: "published", text: "We treat every draft sentence like a citation: it must trace back to a slice. If it cannot, it does not ship. Provenance is not a feature — " },
+  { date: "2026-12-10", time: "01:37", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
