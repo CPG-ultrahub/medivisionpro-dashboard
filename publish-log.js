@@ -90,6 +90,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-08", time: "22:38", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-09", time: "01:38", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/52", status: "published", text: "The best radiology reports are boring: clear structure, neutral language, explicit limits. Excitement in a report is a red flag. #radiology " },
   { date: "2026-12-09", time: "01:38", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-09", time: "05:48", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/53", status: "published", text: "The best radiology reports are boring: clear structure, neutral language, explicit limits. Excitement in a report is a red flag. #radiology " },
+  { date: "2026-12-09", time: "05:48", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
