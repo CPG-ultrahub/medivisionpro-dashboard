@@ -92,6 +92,7 @@ const PUBLISH_LOG = [
   { date: "2026-12-09", time: "01:38", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-09", time: "05:48", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/53", status: "published", text: "The best radiology reports are boring: clear structure, neutral language, explicit limits. Excitement in a report is a red flag. #radiology " },
   { date: "2026-12-09", time: "05:48", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-09", time: "10:30", platform: "X", slot: "repost", url: "https://x.com/GhanehF/status/2129237865100124424", status: "published", text: "Retweet of @GhanehF DVT ultrasound teaching (58 likes, 2.8K views): spectral Doppler can provide clues to more proximal occlusion. Quote interface unavailable; plain repost used." },
 ];
 
 const UPCOMING = [
