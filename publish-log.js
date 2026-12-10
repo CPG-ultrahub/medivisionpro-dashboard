@@ -98,6 +98,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-10", time: "01:37", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-10", time: "04:45", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/55", status: "published", text: "We treat every draft sentence like a citation: it must trace back to a slice. If it cannot, it does not ship. Provenance is not a feature — " },
   { date: "2026-12-10", time: "04:45", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-10", time: "10:00", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/56", status: "published", text: "We treat every draft sentence like a citation: it must trace back to a slice. If it cannot, it does not ship. Provenance is not a feature — " },
+  { date: "2026-12-10", time: "10:00", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
