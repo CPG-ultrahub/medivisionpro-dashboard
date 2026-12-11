@@ -104,6 +104,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-11", time: "03:25", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-11", time: "07:46", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/58", status: "published", text: "An impression that says 'no acute finding' while the findings list three chronic ones is a contradiction — and contradictions should be caug" },
   { date: "2026-12-11", time: "07:46", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-11", time: "11:36", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/59", status: "published", text: "An impression that says 'no acute finding' while the findings list three chronic ones is a contradiction — and contradictions should be caug" },
+  { date: "2026-12-11", time: "11:36", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
