@@ -110,6 +110,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-12", time: "03:40", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-12", time: "07:31", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/61", status: "published", text: "Transparency weekly: engineering progress, evaluation results, treasury use — published because a medical AI company is only as trustworthy " },
   { date: "2026-12-12", time: "07:31", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-12", time: "11:51", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/62", status: "published", text: "Transparency weekly: engineering progress, evaluation results, treasury use — published because a medical AI company is only as trustworthy " },
+  { date: "2026-12-12", time: "11:51", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
