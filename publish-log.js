@@ -114,6 +114,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-12", time: "11:51", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-13", time: "06:18", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/63", status: "published", text: "A radiology report is a legal document, a clinical tool, and a billing artifact — all at once. Most AI tools optimize one of the three. We o" },
   { date: "2026-12-13", time: "06:18", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-13", time: "09:57", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/64", status: "published", text: "A radiology report is a legal document, a clinical tool, and a billing artifact — all at once. Most AI tools optimize one of the three. We o" },
+  { date: "2026-12-13", time: "09:57", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
