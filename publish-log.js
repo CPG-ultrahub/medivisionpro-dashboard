@@ -118,6 +118,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-13", time: "09:57", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-14", time: "01:58", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/65", status: "published", text: "The most dangerous sentence in a radiology report is not a false positive. It is a copied sentence from last year's report that no one re-ch" },
   { date: "2026-12-14", time: "01:58", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-14", time: "05:39", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/66", status: "published", text: "The most dangerous sentence in a radiology report is not a false positive. It is a copied sentence from last year's report that no one re-ch" },
+  { date: "2026-12-14", time: "05:39", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
