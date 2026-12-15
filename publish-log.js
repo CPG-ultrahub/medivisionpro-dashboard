@@ -122,6 +122,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-14", time: "05:39", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-14", time: "10:06", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/67", status: "published", text: "The most dangerous sentence in a radiology report is not a false positive. It is a copied sentence from last year's report that no one re-ch" },
   { date: "2026-12-14", time: "10:06", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-15", time: "06:54", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/68", status: "published", text: "AI in radiology has an evaluation problem: everyone demos on easy cases. We regression-test every prompt version against 8 organ packs befor" },
+  { date: "2026-12-15", time: "06:54", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
