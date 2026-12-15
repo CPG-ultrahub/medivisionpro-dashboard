@@ -126,6 +126,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-15", time: "06:54", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-15", time: "11:57", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/69", status: "published", text: "AI in radiology has an evaluation problem: everyone demos on easy cases. We regression-test every prompt version against 8 organ packs befor" },
   { date: "2026-12-15", time: "11:57", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-15", time: "16:23", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/70", status: "published", text: "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs." },
+  { date: "2026-12-15", time: "16:23", platform: "X", slot: "noon-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
