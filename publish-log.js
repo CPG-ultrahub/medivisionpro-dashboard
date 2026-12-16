@@ -134,6 +134,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-16", time: "08:14", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-16", time: "11:06", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/73", status: "published", text: "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The dif" },
   { date: "2026-12-16", time: "11:06", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-16", time: "21:09", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/74", status: "published", text: "Have you ever caught a report going out with a finding that contradicted the clinical question? What caught it — a checklist, a colleague, o" },
+  { date: "2026-12-16", time: "21:09", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
