@@ -128,6 +128,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-15", time: "11:57", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-15", time: "16:23", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/70", status: "published", text: "The full pipeline at a glance: where each model acts, where the evidence binding happens, and where the human signs." },
   { date: "2026-12-15", time: "16:23", platform: "X", slot: "noon-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-16", time: "06:01", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/71", status: "published", text: "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The dif" },
+  { date: "2026-12-16", time: "06:01", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
