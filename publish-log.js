@@ -146,6 +146,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-17", time: "20:20", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-18", time: "00:23", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/79", status: "published", text: "The fastest way to spot an overclaiming AI tool: it never says 'unevaluable'. A real reporting system states limits explicitly — in the repo" },
   { date: "2026-12-18", time: "00:23", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-18", time: "17:08", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/80", status: "published", text: "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan." },
+  { date: "2026-12-18", time: "17:08", platform: "X", slot: "noon-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
