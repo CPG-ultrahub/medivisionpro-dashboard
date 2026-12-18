@@ -148,6 +148,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-18", time: "00:23", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-18", time: "17:08", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/80", status: "published", text: "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan." },
   { date: "2026-12-18", time: "17:08", platform: "X", slot: "noon-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-18", time: "19:55", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/81", status: "published", text: "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something els" },
+  { date: "2026-12-18", time: "19:55", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
