@@ -152,6 +152,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-18", time: "19:55", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-19", time: "00:14", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/82", status: "published", text: "Weekly transparency note: what we shipped, what broke, and what we learned — because a medical tool earns trust the way a radiologist does: " },
   { date: "2026-12-19", time: "00:14", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-19", time: "16:25", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/83", status: "published", text: "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging." },
+  { date: "2026-12-19", time: "16:25", platform: "X", slot: "noon-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
