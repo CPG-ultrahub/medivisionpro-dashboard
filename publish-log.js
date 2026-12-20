@@ -158,6 +158,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-19", time: "19:03", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-19", time: "23:22", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/85", status: "published", text: "What is the most under-appreciated skill in radiology reporting? We think it is writing the negative findings clearly — saying what is NOT t" },
   { date: "2026-12-19", time: "23:22", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-20", time: "16:35", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/86", status: "published", text: "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the r" },
+  { date: "2026-12-20", time: "16:35", platform: "X", slot: "noon-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
