@@ -170,6 +170,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-22", time: "18:09", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-22", time: "21:16", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/91", status: "published", text: "Site radiologists vs teleradiologists: who feels the reporting backlog more — and what would actually fix it where you work? #teleradiology " },
   { date: "2026-12-22", time: "21:16", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-23", time: "01:14", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/92", status: "published", text: "The best radiology reports are boring: clear structure, neutral language, explicit limits. Excitement in a report is a red flag. #radiology " },
+  { date: "2026-12-23", time: "01:14", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
