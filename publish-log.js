@@ -180,6 +180,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-24", time: "00:59", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-24", time: "17:57", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/96", status: "published", text: "From raw study to structured draft: this is the before/after that matters — not the model, the structure." },
   { date: "2026-12-24", time: "17:57", platform: "X", slot: "noon-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-24", time: "20:55", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/97", status: "published", text: "Radiologists over 50 and under 35: do you experience AI drafting tools differently? Genuinely curious whether training era changes trust pat" },
+  { date: "2026-12-24", time: "20:55", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
