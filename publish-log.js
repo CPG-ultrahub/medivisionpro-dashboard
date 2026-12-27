@@ -198,6 +198,8 @@ const PUBLISH_LOG = [
   { date: "2026-12-26", time: "23:59", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-27", time: "17:42", platform: "Telegram", slot: "noon-on-demand", url: "https://t.me/turdrugmart/105", status: "published", text: "This is what clinician-supervised AI reporting looks like end to end — screening, audit, gated assembly, human sign-off. No step skips the r" },
   { date: "2026-12-27", time: "17:42", platform: "X", slot: "noon-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
+  { date: "2026-12-27", time: "20:31", platform: "Telegram", slot: "evening-on-demand", url: "https://t.me/turdrugmart/106", status: "published", text: "Radiologists: what is the one sentence you find yourself typing in almost every normal report? We are collecting the most repeated phrases i" },
+  { date: "2026-12-27", time: "20:31", platform: "X", slot: "evening-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
 ];
 
 const UPCOMING = [
