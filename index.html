@@ -48,7 +48,7 @@
 <h2>🔔 تذكير الوكيل بالنشر (من أي جهاز)</h2>
 <div class="card" style="margin-bottom:14px; border-color:var(--purple);">
   خارج الجهاز الرئيسي؟ اضغط الزر — سيفتح تيليجرام على البوت، اضغط <b>Start</b> وسيقوم الوكيل
-  بنشر فترة اليوم الحالية فورًا على X وتيليجرام وتحديث هذه اللوحة.
+  بنشر فترة اليوم الحالية على X وتحديث هذه اللوحة.
   <div style="margin-top:12px;">
     <a href="https://t.me/DODLOLO_BOT?start=remind_publish"
        style="display:inline-block; background:var(--purple); color:#0d1117; padding:10px 22px; border-radius:8px; font-weight:700; text-decoration:none;">
@@ -85,16 +85,16 @@
 <script src="publish-log.js"></script>
 <script>
   var ok = PUBLISH_LOG.filter(function(e){return e.status==='published';}).length;
-  var wait = PUBLISH_LOG.filter(function(e){return e.status!=='published';}).length;
+  var failed = PUBLISH_LOG.filter(function(e){return e.status==='failed';}).length;
   var xCount = PUBLISH_LOG.filter(function(e){return e.platform==='X'&&e.status==='published';}).length;
   var tgCount = PUBLISH_LOG.filter(function(e){return e.platform==='Telegram'&&e.status==='published';}).length;
   document.getElementById('stats').innerHTML =
     '<div class="card"><div class="num green">'+ok+'</div><div class="lbl">منشور منشور بنجاح</div></div>'+
     '<div class="card"><div class="num blue">'+xCount+'</div><div class="lbl">منشورات X</div></div>'+
     '<div class="card"><div class="num purple">'+tgCount+'</div><div class="lbl">منشورات تيليجرام</div></div>'+
-    '<div class="card"><div class="num amber">'+wait+'</div><div class="lbl">بانتظار التنفيذ</div></div>';
+    '<div class="card"><div class="num amber">'+failed+'</div><div class="lbl">فشل نشره</div></div>';
   document.getElementById('log').innerHTML = PUBLISH_LOG.slice().reverse().map(function(e){
-    var st = e.status==='published' ? '<span class="badge b-ok">منشور ✓</span>' : '<span class="badge b-wait">قيد الانتظار</span>';
+    var st = e.status==='published' ? '<span class="badge b-ok">منشور ✓</span>' : e.status==='failed' ? '<span class="badge b-wait">فشل النشر</span>' : '<span class="badge b-wait">قيد الانتظار</span>';
     var link = e.status==='published' ? '<a href="'+e.url+'" target="_blank">عرض المنشور</a>' : e.url;
     return '<tr><td>'+e.date+'</td><td>'+e.time+'</td><td>'+e.platform+'</td><td>'+e.slot+'</td><td>'+link+'<br><small style="color:var(--dim)">'+e.text.slice(0,90)+'…</small></td><td>'+st+'</td></tr>';
   }).join('');

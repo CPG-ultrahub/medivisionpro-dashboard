@@ -1,8 +1,10 @@
 // MediVision cloud publisher — Owner 2026-11-30.
 // Runs ON GITHUB (Actions), not on the owner's PC: reads content-bank.json,
-// posts to the Telegram channel via Bot API, updates publish-log.js, then
+// posts to X (@MedivisionPro), updates publish-log.js, then
 // commits + pushes so Railway redeploys the dashboard with the fresh log.
 // Usage: node publisher.mjs <morning|noon|evening|on-demand>
+// Env: SCHEDULE = the cron line that started a scheduled run; DRY_RUN=true prints only;
+//      X_LINK_REPLY=true adds the platform link as a self-reply.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import { createHmac, randomBytes } from 'node:crypto'
@@ -68,32 +70,39 @@ function fitTweet(text) {
 }
 
 const SLOT = process.argv[2] || 'on-demand'
-const TOKEN = process.env.TELEGRAM_BOT_TOKEN
-const CHAT = '@turdrugmart'
 const PLATFORM_URL = 'https://app.medivisionpro.com/'
 const LOG_PATH = 'publish-log.js'
 const BANK_PATH = 'content-bank.json'
 
-if (!TOKEN) { console.error('TELEGRAM_BOT_TOKEN missing'); process.exit(1) }
-
 // ── Istanbul wall-clock (UTC+3, no DST since 2016) ─────────────────────
 const now = new Date(Date.now() + 3 * 3600 * 1000)
-const y = now.getUTCFullYear(), m = now.getUTCMonth(), d = now.getUTCDate()
-const dateKey = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+// GitHub starts scheduled runs hours late, so the content day and slot come from
+// the cron line that fired, not from the clock when the run finally starts.
+const SLOT_BY_CRON = { '26 7 * * *': 'morning', '44 11 * * *': 'noon', '28 17 * * *': 'evening' }
+const SCHEDULE = process.env.SCHEDULE || ''
+let planned = now
+if (SCHEDULE) {
+  if (!SLOT_BY_CRON[SCHEDULE]) { console.error(`unknown schedule: ${SCHEDULE}`); process.exit(1) }
+  const [min, hour] = SCHEDULE.split(' ').map(Number)
+  planned = new Date(now)
+  planned.setUTCHours(hour + 3, min, 0, 0)
+  if (planned > now) planned = new Date(planned.getTime() - 86400000)
+}
+const y = planned.getUTCFullYear(), m = planned.getUTCMonth(), d = planned.getUTCDate()
+const dateKey = now.toISOString().slice(0, 10)
 const timeKey = `${String(now.getUTCHours()).padStart(2, '0')}:${String(now.getUTCMinutes()).padStart(2, '0')}`
-const istanbulNow = new Date(y, m, d)
 
 // ── Slot resolution ────────────────────────────────────────────────────
-let slot = SLOT
-if (SLOT === 'on-demand') {
+let slot = SCHEDULE ? SLOT_BY_CRON[SCHEDULE] : SLOT
+if (slot === 'on-demand') {
   const h = now.getUTCHours()
   slot = h < 13 ? 'morning' : h < 18 ? 'noon' : 'evening'
 }
 
-// ── Content pick: 28-day cycle anchored on 2026-11-29 (Saturday) ───────
+// ── Content pick: 28-day cycle anchored on Saturday 2026-11-28 ───────
 // FIX (2026-12-01): compare pure calendar dates in UTC to avoid the
 // local-midnight-vs-UTC-midnight off-by-one (was shifting the cycle back a day).
-const dayIndex = Math.max(0, Math.round((Date.UTC(y, m, d) - Date.UTC(2026, 10, 29)) / 86400000)) % 28
+const dayIndex = Math.max(0, Math.round((Date.UTC(y, m, d) - Date.UTC(2026, 10, 28)) / 86400000)) % 28
 const bank = JSON.parse(readFileSync(BANK_PATH, 'utf8'))
 const entry = bank.days[dayIndex]
 if (!entry || !entry[slot]) { console.error(`no content for day ${dayIndex} slot ${slot}`); process.exit(1) }
@@ -115,44 +124,34 @@ function assertPublishable(text) {
 assertPublishable(entry[slot])
 
 // v2 strategy (2026-12-01): main post carries NO link (algorithm suppression);
-// the platform link goes in a self-reply. Noon slot posts an image.
+// the platform link can go in a self-reply (X_LINK_REPLY). Noon slot posts an image.
 const isImageSlot = slot === 'noon' && entry.image !== undefined && bank.posters?.[entry.image]
 const posterPath = (isImageSlot && existsSync(bank.posters[entry.image])) ? bank.posters[entry.image] : null
-const text = `${entry[slot]}\n\n${PLATFORM_URL}`
 const tweet = fitTweet(entry[slot])
 console.log(`day=${dayIndex} (${entry.day}) slot=${slot} image=${!!posterPath}`)
 
-// ── Telegram post (photo for noon, text otherwise) ─────────────────────
-let msgId
-if (posterPath) {
-  const form = new FormData()
-  form.append('chat_id', CHAT)
-  form.append('photo', new Blob([readFileSync(posterPath)]), posterPath.split('/').pop())
-  form.append('caption', text)
-  const send = await fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: 'POST', body: form })
-  const result = await send.json()
-  if (!result.ok) { console.error('Telegram sendPhoto failed:', JSON.stringify(result)); process.exit(1) }
-  msgId = result.result?.message_id
-} else {
-  const send = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: CHAT, text, disable_web_page_preview: false }),
-  })
-  const result = await send.json()
-  if (!result.ok) { console.error('Telegram send failed:', JSON.stringify(result)); process.exit(1) }
-  msgId = result.result?.message_id
-}
-console.log(`telegram message_id=${msgId}`)
+// ── Repeat guard: skip text already published on X in the last 5 days ──
+// (the bank repeats noon texts every 7 days, so a real cycle is not blocked)
+const logText = entry[slot].slice(0, 140)
+const cutoff = new Date(now.getTime() - 5 * 86400000).toISOString().slice(0, 10)
+const alreadyPosted = readFileSync(LOG_PATH, 'utf8').split('\n').some((l) =>
+  l.includes('platform: "X"') && l.includes('status: "published"') &&
+  l.includes(`text: ${JSON.stringify(logText)}`) && (l.match(/date: "([\d-]+)"/)?.[1] ?? '') >= cutoff)
+if (alreadyPosted) { console.log('already published on X in the last 5 days, nothing to do'); process.exit(0) }
 
-// ── X post: main (image at noon) → self-reply with link (non-fatal) ────
+if (process.env.DRY_RUN === 'true') { console.log(`DRY RUN, nothing sent:\n${tweet}`); process.exit(0) }
+
+// ── X post: main (image at noon) → optional self-reply with link ───────
 let mediaId = null
 if (posterPath) { mediaId = await uploadXMedia(posterPath); if (!mediaId) console.error('continuing without image') }
 const x = await postToX(tweet, null, mediaId)
 if (x.ok) {
   console.log(`x post id=${x.id}`)
-  const linkReply = await postToX(`${PLATFORM_URL}`, x.id)
-  console.log(linkReply.ok ? `x link reply id=${linkReply.id}` : `x link reply failed: ${linkReply.status}`)
+  // X bills a post that contains a URL far above a plain one, so this is opt-in.
+  if (process.env.X_LINK_REPLY === 'true') {
+    const linkReply = await postToX(`${PLATFORM_URL}`, x.id)
+    console.log(linkReply.ok ? `x link reply id=${linkReply.id}` : `x link reply failed: ${linkReply.status}`)
+  }
 } else {
   console.error(`x post FAILED status=${x.status} body=${JSON.stringify(x.body).slice(0, 300)}`)
 }
@@ -160,15 +159,14 @@ if (x.ok) {
 // ── publish-log.js update ──────────────────────────────────────────────
 let log = readFileSync(LOG_PATH, 'utf8')
 const anchorTxt = '];\n\nconst UPCOMING'
-const slotSuffix = SLOT === 'on-demand' ? '-on-demand' : ''
-const line = `  { date: "${dateKey}", time: "${timeKey}", platform: "Telegram", slot: "${slot}${slotSuffix}", url: "https://t.me/turdrugmart/${msgId}", status: "published", text: ${JSON.stringify(entry[slot].slice(0, 140))} },\n`
+const slotSuffix = !SCHEDULE && SLOT === 'on-demand' ? '-on-demand' : ''
 const xLine = x.ok
-  ? `  { date: "${dateKey}", time: "${timeKey}", platform: "X", slot: "${slot}${slotSuffix}", url: "https://x.com/MedivisionPro/status/${x.id}", status: "published", text: ${JSON.stringify(entry[slot].slice(0, 140))} },\n`
+  ? `  { date: "${dateKey}", time: "${timeKey}", platform: "X", slot: "${slot}${slotSuffix}", url: "https://x.com/MedivisionPro/status/${x.id}", status: "published", text: ${JSON.stringify(logText)} },\n`
   : `  { date: "${dateKey}", time: "${timeKey}", platform: "X", slot: "${slot}${slotSuffix}", url: "", status: "failed", text: ${JSON.stringify(('X post failed: HTTP ' + x.status + ' ' + JSON.stringify(x.body)).slice(0, 140))} },\n`
 // FIX (2026-12-01): tolerate CRLF line endings in publish-log.js
 const anchorRe = /\];\r?\n\r?\nconst UPCOMING/
 if (!anchorRe.test(log)) { console.error('log anchor missing'); process.exit(1) }
-log = log.replace(anchorRe, line + xLine + '];\n\nconst UPCOMING', 1)
+log = log.replace(anchorRe, () => xLine + '];\n\nconst UPCOMING')
 writeFileSync(LOG_PATH, log)
 console.log('publish-log.js updated')
 
@@ -179,8 +177,11 @@ if (push && process.env.GITHUB_ACTIONS === 'true') {
   execSync(`git config user.name "mv-publisher[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"`)
   execSync(`git remote set-url origin https://x-access-token:${process.env.GITHUB_TOKEN}@github.com/${repo}.git`)
   execSync(`git add ${LOG_PATH}`)
-  try { execSync('git commit -m "publish: telegram post via cloud pipeline" -q') } catch { console.log('nothing to commit') }
+  try { execSync('git commit -m "publish: X post via cloud pipeline" -q') } catch { console.log('nothing to commit') }
   try { execSync('git pull --rebase -q origin main && git push origin HEAD:main -q') }
   catch (e) { console.error('push failed:', e.message); process.exit(1) }
   console.log('pushed to main')
 }
+
+// A failed post turns the run red so GitHub notifies the owner.
+if (!x.ok) process.exit(1)
