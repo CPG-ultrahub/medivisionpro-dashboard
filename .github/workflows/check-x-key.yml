@@ -1,0 +1,45 @@
+name: Check X key (posts nothing)
+on:
+  push:
+    branches: [claude/project-thread-auphgm]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          K: ${{ secrets.X_API_KEY }}
+          S: ${{ secrets.X_API_SECRET }}
+          T: ${{ secrets.X_ACCESS_TOKEN }}
+          TS: ${{ secrets.X_ACCESS_SECRET }}
+        run: |
+          cat > /tmp/c.mjs <<'JS'
+          import { createHmac, randomBytes } from 'node:crypto'
+          import { readFileSync } from 'node:fs'
+          const { K, S, T, TS } = process.env
+          console.log('has surrounding spaces:', [K, S, T, TS].map((v) => v !== v.trim()).join(), 'empty:', [K, S, T, TS].map((v) => !v).join())
+          const enc = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())
+          const auth = (method, url) => {
+            const p = { oauth_consumer_key: K, oauth_nonce: randomBytes(16).toString('hex'), oauth_signature_method: 'HMAC-SHA1', oauth_timestamp: String(Math.floor(Date.now() / 1000)), oauth_token: T, oauth_version: '1.0' }
+            const q = Object.keys(p).sort().map((k) => `${enc(k)}=${enc(p[k])}`).join('&')
+            p.oauth_signature = createHmac('sha1', `${enc(S)}&${enc(TS)}`).update(`${method}&${enc(url)}&${enc(q)}`).digest('base64')
+            return 'OAuth ' + Object.entries(p).map(([k, v]) => `${enc(k)}="${enc(v)}"`).join(', ')
+          }
+          let u = 'https://api.x.com/2/users/me'
+          let r = await fetch(u, { headers: { Authorization: auth('GET', u) } })
+          let b = await r.json().catch(() => ({}))
+          console.log('account:', r.status, b.data?.username ?? JSON.stringify(b).slice(0, 300), '| access level:', r.headers.get('x-access-level'))
+          // An uploaded image is not visible to anyone until a post uses it.
+          u = 'https://upload.twitter.com/1.1/media/upload.json'
+          const f = new FormData()
+          f.append('media', new Blob([readFileSync('posters/reading-center-poster-EN.png')]), 'x.png')
+          r = await fetch(u, { method: 'POST', headers: { Authorization: auth('POST', u) }, body: f })
+          b = await r.json().catch(() => ({}))
+          console.log('image upload:', r.status, b.media_id_string ? 'ok' : JSON.stringify(b).slice(0, 300), '| access level:', r.headers.get('x-access-level'))
+          JS
+          node /tmp/c.mjs
