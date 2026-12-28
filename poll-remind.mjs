@@ -36,14 +36,18 @@ if (!requested) {
   console.log(`no new requests (offset ${offset} -> ${maxId + 1})`)
 } else {
   console.log('publish requested via bot — running publisher')
-  execSync(`node publisher.mjs on-demand`, { stdio: 'inherit' })
+  // A failed post must not stop the offset from being saved, or it would retry forever.
+  let published = true
+  try { execSync(`node publisher.mjs on-demand`, { stdio: 'inherit' }) } catch { published = false }
   if (requesterChat) {
     await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chat_id: requesterChat,
-        text: 'تم استلام طلب النشر — نُفِّذت دورة نشر الآن على تيليجرام واللوحة العلنية: https://dashboard.medivisionpro.com',
+        text: published
+          ? 'تم استلام طلب النشر. منشور الفترة الحالية موجود الآن على إكس، والسجل على اللوحة: https://dashboard.medivisionpro.com'
+          : 'تم استلام طلب النشر، لكن النشر على إكس فشل. السبب في اللوحة: https://dashboard.medivisionpro.com',
       }),
     })
     console.log('confirmation sent to requester')

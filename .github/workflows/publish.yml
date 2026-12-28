@@ -1,4 +1,4 @@
-name: Cloud Publisher — Telegram + X + Dashboard
+name: Cloud Publisher — X + Dashboard
 
 on:
   schedule:
@@ -18,26 +18,33 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # a late run must see the newest publish log
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Publish to Telegram + X + update dashboard log
+      - name: Publish to X + update dashboard log
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SCHEDULE: ${{ github.event.schedule }}
+          X_LINK_REPLY: ${{ vars.X_LINK_REPLY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-        # Schedule runs carry no inputs -> 'on-demand' lets publisher resolve
-        # the slot from the current Istanbul hour (morning/noon/evening).
+        # Scheduled runs take the slot from SCHEDULE; a manual run uses the chosen
+        # slot, or 'on-demand' for the current Istanbul hour.
         run: node publisher.mjs "${{ github.event.inputs.slot || 'on-demand' }}"
 
 # schedule re-registration nudge 2026-11-30
