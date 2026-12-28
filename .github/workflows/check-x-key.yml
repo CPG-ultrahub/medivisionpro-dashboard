@@ -41,5 +41,10 @@ jobs:
           r = await fetch(u, { method: 'POST', headers: { Authorization: auth('POST', u) }, body: f })
           b = await r.json().catch(() => ({}))
           console.log('image upload:', r.status, b.media_id_string ? 'ok' : JSON.stringify(b).slice(0, 300), '| access level:', r.headers.get('x-access-level'))
+          console.log('shape: token looks like a token:', /^\d+-[A-Za-z0-9]{30,50}$/.test(T), '| token secret looks like a token:', /^\d+-/.test(TS), '| token secret plain 45:', /^[A-Za-z0-9]{45}$/.test(TS), '| api key plain 25:', /^[A-Za-z0-9]{25}$/.test(K), '| api secret plain 50:', /^[A-Za-z0-9]{50}$/.test(S))
+          console.log('same value twice:', new Set([K, S, T, TS]).size !== 4)
+          r = await fetch('https://api.x.com/oauth2/token', { method: 'POST', headers: { Authorization: 'Basic ' + Buffer.from(`${enc(K)}:${enc(S)}`).toString('base64'), 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=client_credentials' })
+          b = await r.json().catch(() => ({}))
+          console.log('api key and secret alone:', r.status, b.access_token ? 'ok' : JSON.stringify(b).slice(0, 200))
           JS
           node /tmp/c.mjs
