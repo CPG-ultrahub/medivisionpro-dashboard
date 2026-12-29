@@ -203,6 +203,7 @@ const PUBLISH_LOG = [
   { date: "2026-12-28", time: "00:29", platform: "Telegram", slot: "morning-on-demand", url: "https://t.me/turdrugmart/107", status: "published", text: "The most dangerous sentence in a radiology report is not a false positive. It is a copied sentence from last year's report that no one re-ch" },
   { date: "2026-12-28", time: "00:29", platform: "X", slot: "morning-on-demand", url: "", status: "failed", text: "X post failed: HTTP 401 {\"title\":\"Unauthorized\",\"type\":\"about:blank\",\"status\":401,\"detail\":\"Unauthorized\"}" },
   { date: "2026-12-29", time: "04:11", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2137718040947241210", status: "published", text: "Teleradiologists reading for multiple sites: what is the worst part of switching between facilities — different templates, different PACS, o" },
+  { date: "2026-12-29", time: "18:51", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2137939692544794813", status: "published", text: "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The dif" },
 ];
 
 const UPCOMING = [
