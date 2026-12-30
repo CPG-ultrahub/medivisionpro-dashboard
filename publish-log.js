@@ -206,6 +206,7 @@ const PUBLISH_LOG = [
   { date: "2026-12-29", time: "18:51", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2137939692544794813", status: "published", text: "A good Impression section answers the referring physician's question in one paragraph. A bad one repeats the Findings in past tense. The dif" },
   { date: "2026-12-29", time: "22:11", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2137989792809808288", status: "published", text: "Built for reading centers: triage, drafting, and reporting infrastructure for high-volume radiology — with the radiologist as the only signa" },
   { date: "2026-12-30", time: "01:45", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2138043645114675462", status: "published", text: "Have you ever caught a report going out with a finding that contradicted the clinical question? What caught it — a checklist, a colleague, o" },
+  { date: "2026-12-30", time: "18:19", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2138293963518083157", status: "published", text: "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not" },
 ];
 
 const UPCOMING = [
