@@ -208,6 +208,7 @@ const PUBLISH_LOG = [
   { date: "2026-12-30", time: "01:45", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2138043645114675462", status: "published", text: "Have you ever caught a report going out with a finding that contradicted the clinical question? What caught it — a checklist, a colleague, o" },
   { date: "2026-12-30", time: "18:19", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2138293963518083157", status: "published", text: "We do not let the model decide what is 'normal'. We make it show its evidence per sentence and let the radiologist judge. Supervision is not" },
   { date: "2026-12-30", time: "21:43", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2138345206181138802", status: "published", text: "From raw study to structured draft: that is the before/after that matters — not the model, the structure." },
+  { date: "2026-12-31", time: "01:50", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2138407371521073330", status: "published", text: "Radiology AI founders keep asking me: how do you get radiologists to trust a draft? My answer: show them where every sentence came from. Wha" },
 ];
 
 const UPCOMING = [
