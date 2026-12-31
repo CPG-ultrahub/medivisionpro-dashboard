@@ -210,6 +210,7 @@ const PUBLISH_LOG = [
   { date: "2026-12-30", time: "21:43", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2138345206181138802", status: "published", text: "From raw study to structured draft: that is the before/after that matters — not the model, the structure." },
   { date: "2026-12-31", time: "01:50", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2138407371521073330", status: "published", text: "Radiology AI founders keep asking me: how do you get radiologists to trust a draft? My answer: show them where every sentence came from. Wha" },
   { date: "2026-12-31", time: "18:28", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2138658543284969546", status: "published", text: "The fastest way to spot an overclaiming AI tool: it never says 'unevaluable'. A real reporting system states limits explicitly — in the repo" },
+  { date: "2026-12-31", time: "22:02", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2138712390736675151", status: "published", text: "Clarity grades, disclosed limits, flagged discrepancies — safety engineering as a feature, not a slogan." },
 ];
 
 const UPCOMING = [
