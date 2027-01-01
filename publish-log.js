@@ -214,6 +214,7 @@ const PUBLISH_LOG = [
   { date: "2027-01-01", time: "01:43", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2138768082516529550", status: "published", text: "If you could delete one section from every radiology report forever, which one goes first? Findings, Technique, Comparison, or something els" },
   { date: "2027-01-01", time: "18:54", platform: "X", slot: "morning", url: "https://x.com/MedivisionPro/status/2139027582402412709", status: "published", text: "Weekly transparency note: what we shipped, what broke, and what we learned — because a medical tool earns trust the way a radiologist does: " },
   { date: "2027-01-01", time: "22:04", platform: "X", slot: "noon", url: "https://x.com/MedivisionPro/status/2139075265561067936", status: "published", text: "Trilingual reporting — English, French, Arabic — same structure, native language. The gap nobody talks about in MENA imaging." },
+  { date: "2027-01-02", time: "01:48", platform: "X", slot: "evening", url: "https://x.com/MedivisionPro/status/2139131742556495969", status: "published", text: "What is the most under-appreciated skill in radiology reporting? We think it is writing the negative findings clearly — saying what is NOT t" },
 ];
 
 const UPCOMING = [
